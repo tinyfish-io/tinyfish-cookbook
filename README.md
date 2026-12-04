@@ -83,7 +83,7 @@ Drop the server URL into Claude Code, Cursor, Codex, ChatGPT desktop, or any MCP
 ```json
 {
   "mcpServers": {
-    "tinyfish": { "url": "https://mcp.tinyfish.ai" }
+    "tinyfish": { "url": "https://agent.tinyfish.ai/mcp" }
   }
 }
 ```
