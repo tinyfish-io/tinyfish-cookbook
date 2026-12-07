@@ -1,0 +1,32 @@
+# 12 Days of Agents
+
+One small-business job a day that you can hand to an AI agent, from December 8 to December 23.
+Each day is a skill your agent follows, built on [TinyFish](https://tinyfish.ai). See the
+campaign at [tinyfish.ai/small-business](https://tinyfish.ai/small-business).
+
+| Day | Skill | What it does | Uses |
+|-----|-------|--------------|------|
+| 1 | [competitor-prices](./competitor-prices) | Builds a table of what competitors charge, read from their own pages, and shows where your price sits | TinySet |
+| 2 | [checkout-testing](./checkout-testing) | Walks your checkout as a new customer, tries a promo code, stops before paying and reports what broke | Web Agent |
+| 3 | [find-leads](./find-leads) | Finds businesses that match your ideal customer, with evidence from their own site and their public contact | TinySet |
+| 4 | [compare-vendors](./compare-vendors) | Writes a cited report comparing the vendors or suppliers you could buy from, with a top three | TinyResearch |
+| 5 | [form-outreach](./form-outreach) | Sends your pitch through the contact or wholesale form on each site in a list, once per site | Web Agent |
+| 6 | [review-alerts](./review-alerts) | Watches your review pages and tells you when a new review appears or your rating changes | Monitor |
+
+More days are added as they go live.
+
+## Use a skill
+
+You need a TinyFish account and your agent connected to it:
+
+- **Claude:** add the [TinyFish connector](https://claude.ai/directory/tinyfish)
+- **ChatGPT:** add the [TinyFish plugin](https://docs.tinyfish.ai/plugins)
+- **Claude Code, Cursor and other terminals:** `npm install -g @tiny-fish/cli@latest`, then `tinyfish auth login`
+
+Then install the day's skill, for example:
+
+```bash
+npx skills add https://github.com/tinyfish-io/tinyfish-cookbook/tree/main/12_Days_Of_Agents/competitor-prices
+```
+
+Or open the day's `SKILL.md`, copy it, and save it as a skill in Claude or ChatGPT.
