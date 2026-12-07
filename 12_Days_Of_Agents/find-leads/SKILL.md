@@ -19,7 +19,7 @@ The list comes from TinySet, which finds the businesses and fills every row from
 search and read sites one by one yourself: one TinySet run replaces that whole loop.
 
 The point is a real pipeline, not a handful of names. A chatbot can list ten well-known businesses
-from memory. This job finds 100 or more, including the small ones that never rank in search, checks
+from memory. This job finds 50, including the small ones that never rank in search, checks
 each on its own website for evidence it fits, and puts them in a table the user can sort, share,
 export and add to next week. Aim for that every time.
 
@@ -32,7 +32,7 @@ Use whichever of these you have.
 
 - **TinyFish connector or MCP** (Claude, ChatGPT, Cursor): `create_dataset`, `get_dataset`,
   `get_dataset_rows`.
-- **TinyFish CLI** (Claude Code, terminals): `tinyfish dataset create --from-spec spec.json --rows 100`,
+- **TinyFish CLI** (Claude Code, terminals): `tinyfish dataset create --from-spec spec.json --rows 50`,
   then `tinyfish dataset rows <id> --all`. Install with `npm install -g @tiny-fish/cli@latest` and
   sign in with `tinyfish auth login`.
 
@@ -107,15 +107,17 @@ stage, number of locations).
 
 ## Step 4: Start the run
 
-Create the dataset from the spec with 100 rows unless the user asked for a number. For a whole
-state, country or industry, go to 250. Tell them in one line what is happening: "Finding about
-100 <who> in <where>, each checked on their own site. It usually takes 5 to 10 minutes and costs
-about $10 from your TinyFish wallet."
+Create the dataset with 50 rows. Use a different number only when the user names one ("find
+100", "just 20"). Never go above 50 on your own: bigger runs repeat the same businesses and use up
+the wallet.
 
-If the area is small (one neighbourhood, a niche) and the run ends well short of 100, widen it to
-the nearby cities or region and add rows rather than stopping at a short list. Do not drop below 50
-to save money unless the user asks: a short list is what a chatbot already gives them. If the
-wallet cannot cover 100, the error says how many rows it can afford. Start with that many
+Before you call the tool, tell the user in one line: "I'll find 50 <who> in <where>, each checked
+on their own site. It usually takes 3 to 5 minutes and costs about $5 from your TinyFish wallet.
+Tell me if you want more or fewer." Then start the run straight away; do not wait for a reply.
+
+If the area is small (one neighbourhood, a niche) and the run ends well short of 50, widen it to
+the nearby cities or region and add rows up to 50 rather than stopping at a short list. If the
+wallet cannot cover 50, the error says how many rows it can afford. Start with that many
 and say so.
 
 ## Step 5: Wait for it
@@ -159,7 +161,7 @@ Found on <date>, each one checked on their own website. <A> to contact first, <B
 |---|---|---|---|---|
 ```
 
-Do not paste all 100 rows into the chat. Give the dataset link or ID instead: the full list, long
+Do not paste all 50 rows into the chat. Give the dataset link or ID instead: the full list, long
 shots included, is there to open, sort, share or download as a spreadsheet. Offer next steps: draft a
 short first message for the top five, written around each one's `why_they_fit`; add more rows;
 or run the same search in the next city.

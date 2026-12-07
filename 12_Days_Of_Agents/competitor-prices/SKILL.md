@@ -19,7 +19,7 @@ The table comes from TinySet, which finds the sellers and fills every row from t
 search and scrape seller by seller yourself: one TinySet run replaces that whole loop.
 
 The point is the whole market, not a top ten. A chatbot can name ten well-known sellers from
-memory. This job reads 100 or more sellers' own pages today, including the small independent shops
+memory. This job reads 50 sellers' own pages today, including the small independent shops
 and makers that search results bury, and puts every one in a table with a link the user can check,
 sort, share and refresh next week. Aim for that every time.
 
@@ -29,7 +29,7 @@ Use whichever of these you have.
 
 - **TinyFish connector or MCP** (Claude, ChatGPT, Cursor): `create_dataset`, `get_dataset`,
   `get_dataset_rows`.
-- **TinyFish CLI** (Claude Code, terminals): `tinyfish dataset create --from-spec spec.json --rows 100`,
+- **TinyFish CLI** (Claude Code, terminals): `tinyfish dataset create --from-spec spec.json --rows 50`,
   then `tinyfish dataset rows <id> --all`. Install with `npm install -g @tiny-fish/cli@latest` and
   sign in with `tinyfish auth login`.
 
@@ -127,13 +127,15 @@ self-serve table).
 
 ## Step 4: Start the run
 
-Create the dataset from the spec with 100 rows unless the user asked for a number. If they want
-"every seller" or the market is big (a whole country, a popular product), go to 250. Tell them in
-one line what is happening: "Building a table of about 100 sellers, big and small. It usually
-takes 5 to 10 minutes and costs about $10 from your TinyFish wallet."
+Create the dataset with 50 rows. Use a different number only when the user names one ("get me
+100", "just 20"). Never go above 50 on your own: bigger runs repeat the same sellers and use up the
+wallet.
 
-Do not drop below 50 to save money unless the user asks: a short list is what a chatbot already
-gives them. If the wallet cannot cover 100, the error says how many rows it can afford. Start with that many
+Before you call the tool, tell the user in one line: "I'll build a table of 50 sellers, big and
+small. It usually takes 3 to 5 minutes and costs about $5 from your TinyFish wallet. Tell me if you
+want more or fewer." Then start the run straight away; do not wait for a reply.
+
+If the wallet cannot cover 50, the error says how many rows it can afford. Start with that many
 and say so.
 
 ## Step 5: Wait for it
@@ -191,7 +193,7 @@ Name the band the user is in and any band that is crowded or empty.>
 ```
 
 The 20 closest are the sellers nearest the user's price (or the 20 cheapest per unit if they gave
-no price). Do not paste all 100 rows into the chat. Give them the dataset link or ID instead: the
+no price). Do not paste all 50 rows into the chat. Give them the dataset link or ID instead: the
 full table is there to open, sort, share or download. Offer two next steps:
 refresh the same table next week (`populate_dataset` with `reset: true`), or add the next size or
 product they sell.
