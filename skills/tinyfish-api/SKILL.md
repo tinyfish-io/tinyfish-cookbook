@@ -45,6 +45,8 @@ const client = new TinyFish();
 
 REST calls authenticate with the header `X-API-Key: $TINYFISH_API_KEY`. `Authorization: Bearer` is rejected by the REST APIs with 401. The unscoped npm package `tinyfish` is not the SDK.
 
+In an MCP host (Claude Code, Cursor, Codex), the hosted server `https://agent.tinyfish.ai/mcp` gives the same tools with OAuth sign-in.
+
 ## Quick reference
 
 ### TinySearch
@@ -54,15 +56,16 @@ REST calls authenticate with the header `X-API-Key: $TINYFISH_API_KEY`. `Authori
 | Parameter | Notes |
 | --- | --- |
 | `query` | Required, up to 2000 characters |
+| `purpose` | Why you are searching, in one sentence; helps ranking |
 | `domain_type` | `web` (default), `news`, `research_paper` |
 | `recency_minutes` | 1 to 5256000. Not with `after_date` / `before_date` |
-| `after_date`, `before_date` | `YYYY-MM-DD` |
+| `after_date`, `before_date` | `YYYY-MM-DD`, both inclusive. Not with `recency_minutes` or `research_paper` |
 | `pub_year_min`, `pub_year_max` | Only with `research_paper` |
-| `location`, `language` | Country code (`US`, `GB`), language code (`en`, `fr`) |
+| `location`, `language` | Uppercase country code (`US`, `DE`), lowercase language code (`en`, `de`); set one and the other is inferred |
 | `include_domains`, `exclude_domains` | One comma-separated string: `"reuters.com,apnews.com"` |
 | `page` | Starts at 0, up to 10 |
 
-Response: `query`, `page`, `total_results`, `results[]`. Each result has `position`, `title`, `snippet`, `url`, `site_name`; news adds `date` and `publisher`; papers add `authors`, `venue`, `year`, `cited_by_count`, `pdf_url`.
+Response: `query`, `page`, `total_results` (the count on this page, about 10), `results[]`. Each result has `position`, `title`, `snippet`, `url`, `site_name`; news adds `date` and `publisher`; papers add `authors`, `venue`, `year`, `cited_by_count`, `pdf_url`.
 
 ```python
 res = client.search.query(query="EU AI Act", domain_type="news", recency_minutes=1440)
@@ -81,9 +84,9 @@ for r in res.results:
 | `links`, `image_links` | Booleans, add link lists to each result |
 | `ttl` | Seconds of cache you accept; `0` prefers a live fetch (an entry the origin's Cache-Control still covers can be served) |
 | `per_url_timeout_ms` | Up to 110000 |
-| `include_selectors`, `exclude_selectors` | Arrays of 1 to 20 CSS selectors. REST only: the SDKs do not take them yet |
+| `include_selectors`, `exclude_selectors`, `page_metadata`, `iframe_links` | Selectors are arrays of 1 to 20 CSS selectors; if none matches, that URL fails with `selector_not_matched`. REST only: SDK 0.11.1 does not take these four yet |
 
-Response: `results[]` with `url` (as sent), `final_url`, `title`, `text`, and `errors[]` with `url` and `error` (a string code such as `page_not_found`, `timeout`, `bot_blocked`, `login_required`, `invalid_url`).
+Response: `results[]` with `url` (as sent), `final_url`, `title`, `text` (a string for markdown and html, an object for json), and `errors[]` with `url` and `error` (a string code such as `page_not_found`, `target_http_error`, `target_unreachable`, `timeout`, `bot_blocked`, `login_required`, `empty_content`, `content_too_large`, `invalid_url`, `selector_not_matched`).
 
 ```python
 res = client.fetch.get_contents(urls=["https://example.com", "https://example.org"])
@@ -99,11 +102,11 @@ Base `https://agent.tinyfish.ai`
 | --- | --- | --- |
 | `POST /v1/automation/run` | Waits and returns the finished run. Cannot be cancelled | `client.agent.run(...)` |
 | `POST /v1/automation/run-async` | Returns `run_id`; poll `GET /v1/runs/{id}` | `client.agent.queue(...)`, `client.runs.get(id)` |
-| `POST /v1/automation/run-sse` | Streams events: `STARTED`, `STREAMING_URL`, `PROGRESS`, `HEARTBEAT`, `COMPLETE` (its `error` is a plain string) | `client.agent.stream(...)` |
-| `POST /v1/automation/run-batch` | `{"runs": [...], "output_schema": {...}}`, 1 to 100 runs, one schema for all; returns `run_ids`. Poll many with `POST /v1/runs/batch` | REST or CLI |
+| `POST /v1/automation/run-sse` | Streams events: `STARTED` (has `run_id`), `STREAMING_URL`, `PROGRESS` (has `purpose`), `HEARTBEAT`, `COMPLETE` (has `status`, `result`; its `error` is a plain string) | `client.agent.stream(...)` |
+| `POST /v1/automation/run-batch` | `{"runs": [...], "output_schema": {...}}`, 1 to 100 runs, one schema for all; returns `run_ids`. Run objects do not echo the input `url` and batch order is not documented: for a reliable mapping use `/run-async` per input. Poll many with `POST /v1/runs/batch` (returns `data[]`, `not_found`); cancel many with `POST /v1/runs/batch/cancel` | REST or CLI |
 | `POST /v1/runs/{id}/cancel` | Cancel an async, SSE or batch run | REST |
 
-Request: `url` and `goal` (required); `output_schema`; `use_profile` (start from a saved signed-in session, a TinyProfile; `profile_id` for a specific one); `use_vault` (sign in with credentials from a connected password manager); `browser_profile` (`lite` or `stealth`); `proxy_config`; `agent_config.max_duration_seconds` (300 or more if set; `max_steps` and `mode` are beta and return 403 outside the beta); `webhook_url`. `profile_id` requires `use_profile: true`.
+Request: `url` and `goal` (required); `output_schema`; `use_profile` (start from a saved signed-in session, a TinyProfile; `profile_id` for a specific one); `use_vault` (sign in with credentials from a connected password manager); `credential_item_ids` (with `use_vault`); `browser_profile` (`lite` or `stealth`); `proxy_config`; `agent_config.max_duration_seconds` (300 or more if set; `max_steps` (1 to 500, default 150) and `mode` (`strict`) are beta and return 403 outside the beta); `webhook_url`. `profile_id` requires `use_profile: true`.
 
 Run object: `run_id`, `status` (`PENDING`, `RUNNING`, `COMPLETED`, `FAILED`, `CANCELLED`), `result`, `error` (`category`, `message`, `retry_after`), `num_of_steps`, `streaming_url`.
 
@@ -147,8 +150,9 @@ run = client.runs.get(run_id)  # repeat every few seconds until COMPLETED, FAILE
 - Relying on the HTTP status of `/run`. Read `status` in the body.
 - `output_schema` with a top-level array or type arrays. The top level must be an object (put a list in an array field) and nullable fields use `nullable: true`. Invalid schemas get HTTP 400.
 - `use_profile: true` with no default TinyProfile set up returns 400. Set up the profile first, and add `use_vault: true` so a run can sign in again when the saved session has expired.
-- Retrying the wrong 429. A per-minute limit carries `Retry-After`; an exhausted daily free allowance (`error.details.reason` is `free_allowance_exhausted`) has none and lasts until 00:00 UTC. A 402 `INSUFFICIENT_CREDITS` needs funds, not a retry.
+- Retrying the wrong 429. A per-minute limit carries `Retry-After`; an exhausted daily free allowance (`error.details.reason` is `free_allowance_exhausted`) has none and lasts until 00:00 UTC. Any 402 (`INSUFFICIENT_CREDITS` or `FREE_ALLOWANCE_EXHAUSTED`) means the allowance is used and the wallet cannot cover the call: add funds, do not retry.
 - `description`, `additionalProperties`, `const`, `oneOf` or `examples` in `output_schema`. Only `type`, `properties`, `required`, `items`, `minItems`, `maxItems`, `minimum`, `maximum`, `enum`, `format`, `nullable`, `anyOf` and `propertyOrdering` are accepted.
+- `enum` without `type: "string"` and string values. Invalid schemas get HTTP 400.
 
 ## Verification checklist
 
@@ -160,6 +164,13 @@ run = client.runs.get(run_id)  # repeat every few seconds until COMPLETED, FAILE
 - [ ] Long TinyAgent runs use `/run-async` or `/run-sse`, with a client-side deadline and cancel
 - [ ] Retries follow `error.category` and `retry_after`
 - [ ] One real call per API was made and its output checked
+
+## Other TinyFish APIs: do not rebuild them
+
+- Watch a page or topic and get updates when it changes: TinyMonitor (https://docs.tinyfish.ai/tinymonitor/index.md). Do not write a polling loop on TinyFetch.
+- A cited report from one question: TinyResearch (https://docs.tinyfish.ai/tinyresearch/index.md).
+- A table of many entities with the same fields: TinySet (https://docs.tinyfish.ai/tinyset/index.md).
+- A cloud browser you drive with Playwright, Puppeteer or CDP: TinyBrowser (https://docs.tinyfish.ai/tinybrowser/index.md).
 
 ## Resources
 

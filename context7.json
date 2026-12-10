@@ -7,9 +7,11 @@
   "rules": [
     "Authenticate REST calls with the X-API-Key header; the SDKs read TINYFISH_API_KEY from the environment.",
     "Use TinySearch to find pages, TinyFetch to read URLs you already have, and TinyAgent only when the task needs interaction such as clicking, forms or sign-in.",
-    "Pass include_domains and exclude_domains as one comma-separated string, not an array. Search pages start at 0.",
-    "TinyFetch returns HTTP 200 when some URLs fail; read errors[] for each URL.",
+    "Pass include_domains and exclude_domains as one comma-separated string, not an array. Search pages start at 0. location is an uppercase country code such as DE; after_date and before_date are YYYY-MM-DD and inclusive; do not combine them with recency_minutes.",
+    "TinyFetch returns HTTP 200 when some URLs fail; read errors[] for each URL and treat a result with null text as failed.",
     "A TinyAgent run with status COMPLETED has finished but may not have met the goal; include status and reason fields in output_schema and check result.status.",
-    "Use /v1/automation/run-async or /v1/automation/run-sse for TinyAgent runs that may take longer than about 30 seconds."
+    "output_schema for TinyAgent: top level is an object; only type, properties, required, items, minItems, maxItems, minimum, maximum, enum, format, nullable, anyOf and propertyOrdering are accepted (description, additionalProperties, const, oneOf, examples return 400).",
+    "Use /v1/automation/run-async or /v1/automation/run-sse for TinyAgent runs that may take longer than about 30 seconds.",
+    "Use TinyMonitor to watch pages or topics for changes, TinyResearch for cited reports and TinySet for tables of entities instead of building them from Search, Fetch or Agent."
   ]
 }
