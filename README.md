@@ -117,6 +117,12 @@ npx skills add github.com/tinyfish-io/tinyfish-cookbook --skill use-tinyfish
 
 Browse it on [skills.sh/tinyfish-io/tinyfish-cookbook/use-tinyfish](https://skills.sh/tinyfish-io/tinyfish-cookbook/use-tinyfish).
 
+Building your own integration? The `tinyfish-api` skill gives your coding agent the API reference: which of TinySearch, TinyFetch and TinyAgent to call, request and response fields, error handling and common mistakes.
+
+```bash
+npx skills add github.com/tinyfish-io/tinyfish-cookbook --skill tinyfish-api
+```
+
 ### SDKs
 
 ```bash
