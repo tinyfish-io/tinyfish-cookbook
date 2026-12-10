@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "TinyFish: web search, fetch and web agent API",
+  "description": "TinyFish gives AI agents the web through three APIs under one key: TinySearch returns ranked web, news and research-paper results as JSON; TinyFetch reads up to 10 URLs per call as markdown, HTML or JSON; TinyAgent takes a goal and a URL and works the site in a real browser. Python SDK tinyfish, TypeScript SDK @tiny-fish/sdk. This repository holds example apps and agent skills.",
+  "folders": ["skills", "README.md", "INSTALL.md"],
+  "excludeFolders": ["Bounty_Drop_001_Winners", "Bounty_Drop_002_Winners", "TinySet_TinyResearch_Launch_Bounty_Winners", "AABW_Vietnam_Hackathon_Samples", "12_Days_Of_Agents", "node_modules"],
+  "rules": [
+    "Authenticate REST calls with the X-API-Key header; the SDKs read TINYFISH_API_KEY from the environment.",
+    "Use TinySearch to find pages, TinyFetch to read URLs you already have, and TinyAgent only when the task needs interaction such as clicking, forms or sign-in.",
+    "Pass include_domains and exclude_domains as one comma-separated string, not an array. Search pages start at 0.",
+    "TinyFetch returns HTTP 200 when some URLs fail; read errors[] for each URL.",
+    "A TinyAgent run with status COMPLETED has finished but may not have met the goal; include status and reason fields in output_schema and check result.status.",
+    "Use /v1/automation/run-async or /v1/automation/run-sse for TinyAgent runs that may take longer than about 30 seconds."
+  ]
+}
