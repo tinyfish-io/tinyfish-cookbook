@@ -54,6 +54,30 @@ for (const p of marketplace.plugins ?? []) {
     const declared = JSON.parse(readFileSync(manifest, "utf8")).version;
     if (p.version !== declared)
       fail(`marketplace.json: ${p.name} entry says ${p.version} but plugin.json says ${declared} (plugin.json wins at install)`);
+    // GitHub Copilot reads the Agent Plugins manifest at the plugin root and its mcp.json,
+    // Claude Code reads .claude-plugin/plugin.json and .mcp.json: the pairs must not drift.
+    const rootManifest = join(dir, "plugin.json");
+    if (existsSync(rootManifest)) {
+      const root = JSON.parse(readFileSync(rootManifest, "utf8"));
+      const claude = JSON.parse(readFileSync(manifest, "utf8"));
+      for (const key of ["name", "version", "description", "license"]) {
+        if (root[key] !== claude[key])
+          fail(`${p.source}/plugin.json: ${key} differs from .claude-plugin/plugin.json`);
+      }
+    }
+    const mcp = join(dir, "mcp.json");
+    const dotMcp = join(dir, ".mcp.json");
+    if (existsSync(mcp) && existsSync(dotMcp)) {
+      // The two formats name the HTTP transport differently ("streamable-http" vs "http"),
+      // so compare what a client connects to: server names and URLs.
+      const urls = (f) =>
+        JSON.stringify(
+          Object.entries(JSON.parse(readFileSync(f, "utf8")).mcpServers ?? {})
+            .map(([name, s]) => [name, s.url ?? s.command])
+            .sort()
+        );
+      if (urls(mcp) !== urls(dotMcp)) fail(`${p.source}/mcp.json names other servers or URLs than .mcp.json`);
+    }
   }
 }
 
