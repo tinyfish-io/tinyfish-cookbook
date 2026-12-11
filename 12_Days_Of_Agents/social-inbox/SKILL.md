@@ -3,6 +3,10 @@ name: social-inbox
 description: Read the DMs, comments and mentions in your own signed-in social accounts and list everyone asking about price, availability or an order, with a drafted reply for each. Read only. Uses the TinyFish Web Agent with a saved sign-in.
 compatibility:
   tools: [tinyfish]
+metadata:
+  author: tinyfish
+  version: "1.0"
+  tags: social-media instagram dms comments customer-replies small-business web-agent tinyprofile 12-days-of-agents
 ---
 
 # Social Inbox
@@ -108,6 +112,10 @@ step from your TinyFish wallet. Nothing gets sent."
 Check each run every 30 to 60 seconds with `get_run`. If one comes back `signed_in: false`, give
 the user a fresh sign-in link for that site (Step 2) and run it again once they have signed in.
 
+`COMPLETED` only means the browser finished, not that the job worked. Read the `result`: if the
+run failed or stopped early, read the `error` and the last steps and say where it stopped. Do not
+start a second run or cancel because it feels slow.
+
 ## Step 6: Report
 
 Sort orders first (someone already paid), then price and availability, then everything else. Put
@@ -130,7 +138,8 @@ Checked <sites> for the last <days> days on <date>.
 
 Draft each reply from what the person asked and what the user sells. If the answer depends on
 something you do not know (a price, a date, an order status), leave a clear gap like [price] for
-the user to fill. Offer one next step: run it again tomorrow, or add another account.
+the user to fill. Give the run link (`https://agent.tinyfish.ai/runs/<run_id>`) so the user can watch the replay.
+Offer one next step: run it again tomorrow, or add another account.
 
 ## Rules
 

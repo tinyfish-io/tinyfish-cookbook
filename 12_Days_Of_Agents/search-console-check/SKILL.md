@@ -3,6 +3,10 @@ name: search-console-check
 description: Find the pages Google has not indexed and why, from your own Google Search Console, then check your key pages for a missing title, description or canonical. Read only. Uses the TinyFish Web Agent with a saved sign-in, and TinyFish Fetch.
 compatibility:
   tools: [tinyfish]
+metadata:
+  author: tinyfish
+  version: "1.0"
+  tags: seo google-search-console indexing meta-tags small-business web-agent tinyprofile fetch 12-days-of-agents
 ---
 
 # Search Console Check
@@ -110,6 +114,10 @@ few minutes and is billed per step from your TinyFish wallet. Nothing gets chang
 Check the run every 30 to 60 seconds with `get_run`. If it comes back `signed_in: false`, give the
 user a fresh sign-in link (Step 2) and run it once more after they sign in.
 
+`COMPLETED` only means the browser finished, not that the job worked. Read the `result`: if the
+run failed or stopped early, read the `error` and the last steps and say where it stopped. Do not
+start a second run or cancel because it feels slow.
+
 ## Step 4: Check the key pages
 
 While the run works, call `fetch_content` on the key pages (up to 10 at a time) with
@@ -156,7 +164,8 @@ what to do. Common ones:
 ```
 
 Put problems with the source "Website" and problems on key pages first: those are the ones the
-user can fix. Offer one next step: draft the missing titles and descriptions for the key pages, for
+user can fix. Give the run link (`https://agent.tinyfish.ai/runs/<run_id>`) so the user can watch the replay.
+Offer one next step: draft the missing titles and descriptions for the key pages, for
 the user to paste in themselves.
 
 ## Rules

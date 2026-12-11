@@ -3,6 +3,10 @@ name: listing-fixes
 description: Find the product listings in your own Shopify, Etsy, eBay or other store that are missing a description or photo or still show an old detail, draft the fixes, and update only the ones you approve. Uses the TinyFish Web Agent with a saved sign-in.
 compatibility:
   tools: [tinyfish]
+metadata:
+  author: tinyfish
+  version: "1.0"
+  tags: shopify etsy ebay product-listings descriptions small-business web-agent tinyprofile 12-days-of-agents
 ---
 
 # Listing Fixes
@@ -111,6 +115,10 @@ step from your TinyFish wallet. Nothing gets changed in this pass."
 
 Check the run every 30 to 60 seconds with `get_run`. If it comes back `signed_in: false`, give the
 user a fresh sign-in link (Step 2) and run it once more after they sign in.
+
+`COMPLETED` only means the browser finished, not that the job worked. Read the `result`: if the
+run failed or stopped early, read the `error` and the last steps and say where it stopped. Do not
+start a second run or cancel because it feels slow.
 
 ## Step 4: Draft and show
 

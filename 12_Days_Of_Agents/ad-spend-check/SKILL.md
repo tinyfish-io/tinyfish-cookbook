@@ -3,6 +3,10 @@ name: ad-spend-check
 description: Read your own Meta, Google or other ad accounts and list every campaign with its spend, clicks and conversions, flagging money spent with nothing to show for it and any rejected ads. Read only. Uses the TinyFish Web Agent with a saved sign-in.
 compatibility:
   tools: [tinyfish]
+metadata:
+  author: tinyfish
+  version: "1.0"
+  tags: ads meta-ads google-ads ad-spend campaigns small-business web-agent tinyprofile 12-days-of-agents
 ---
 
 # Ad Spend Check
@@ -126,6 +130,10 @@ step from your TinyFish wallet. Nothing gets changed."
 Check each run every 30 to 60 seconds with `get_run`. If one comes back `signed_in: false`, give
 the user a fresh sign-in link for that platform (Step 2) and run it once more after they sign in.
 
+`COMPLETED` only means the browser finished, not that the job worked. Read the `result`: if the
+run failed or stopped early, read the `error` and the last steps and say where it stopped. Do not
+start a second run or cancel because it feels slow.
+
 ## Step 6: Report
 
 Do the sums yourself from the rows: total spend, total results, and the cost per result for each
@@ -153,7 +161,8 @@ Spent <total> across <N> campaigns. <total results> results, about <cost> each.
 ```
 
 If every campaign shows 0 results, say that conversion tracking may not be set up rather than that
-every ad is failing. Offer one next step: check the landing page of the worst campaign with the
+every ad is failing. Give the run link (`https://agent.tinyfish.ai/runs/<run_id>`) so the user can watch the replay.
+Offer one next step: check the landing page of the worst campaign with the
 checkout-testing skill, or run this again next Monday.
 
 ## Rules
