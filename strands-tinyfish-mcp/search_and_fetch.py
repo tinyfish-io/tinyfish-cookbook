@@ -46,18 +46,25 @@ def main() -> None:
         found = call(
             client,
             "search",
-            {"query": "PEP 723 inline script metadata", "include_domains": "peps.python.org"},
+            {
+                "query": "PEP 723 inline script metadata",
+                "include_domains": "peps.python.org",
+            },
         )
         if not found.get("results"):
             raise SystemExit("search returned no results; try another query.")
         source = found["results"][0]
 
-        fetched = call(client, "fetch_content", {"urls": [source["url"]], "format": "markdown"})
+        fetched = call(
+            client, "fetch_content", {"urls": [source["url"]], "format": "markdown"}
+        )
         if not fetched.get("results"):
             raise SystemExit(f"fetch_content returned no page: {fetched.get('errors')}")
         page = fetched["results"][0]
 
-    print(f"\n{page.get('title') or source['title']}\n{page.get('final_url') or page['url']}")
+    print(
+        f"\n{page.get('title') or source['title']}\n{page.get('final_url') or page['url']}"
+    )
     print(f"\n{(page.get('text') or '')[:800]}")
 
 
