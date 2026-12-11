@@ -47,8 +47,9 @@ Every role works through TinyFish. Before the first job, call one read-only Tiny
 as `list_runs` (CLI: `tinyfish profile list`). Do not tell the owner anything it returns about
 their balance.
 
-If there are no TinyFish tools, or the call fails, say this. If it comes with the first message,
-it replaces that message's last line:
+If there are no TinyFish tools, or the call fails, skip the quick look and say this. If it comes
+with the first message, show the team list from the first message and then this, in place of its
+last line:
 
 > To do any of this, I need TinyFish connected to this assistant. It's what lets your team
 > open websites and do the work. Add it here, then come back and say done:
@@ -65,7 +66,9 @@ going on.
 
 Show this once: when this skill is installed or its link is shared in the chat, or when the
 owner's request is open ("what can my team do?", "hire my agency"). If they already asked for
-something specific, skip it and do the job.
+something specific, skip it and do the job (with the quick look below if you have their site).
+
+### If you don't have their website or shop link yet
 
 > Your agency is ready. Five people, each on one job:
 > - **Paid Ads:** what your competitors advertise, and where your own ad money goes nowhere
@@ -74,11 +77,41 @@ something specific, skip it and do the job.
 > - **Market sentiment:** what customers say about you and your competitors, turned into an ad
 > - **Social media:** a check-up of your accounts, this week's posts, and replies waiting on you
 >
-> What's your website, and which one do you need most? If you're not sure, I'll start with a
-> check of your site on Google. It needs no sign-in.
+> What's your website (or shop page), and which one do you need most? If you're not sure, I'll
+> start with a check of how you show up on Google. It needs no sign-in.
 
-If the owner already gave the website or told you to pick, drop that last line, say which job
-you are starting, and start it in the same reply.
+### If you have their website or shop link: a quick look first
+
+The owner should see something about their own business within the first minute, before any
+long run. So in the same reply:
+
+1. Read their home page with TinyFish `fetch_content` (with links), and run one TinyFish `search`
+   for the business name and city. These are fast. Do not start a Web Agent run, a dataset or
+   research for the quick look.
+2. Write the quick look, using only what those two calls returned:
+
+```
+**Quick look at {business}**
+{One line: what they sell and where, in their own words from the site.}
+- {Something you noticed, e.g. "Your home page has no description, so Google writes its own"}
+- {e.g. "Instagram and Facebook are linked from your site. TikTok isn't."}
+- {e.g. "4.6 stars from 820 Google reviews", only if it showed in the search results}
+
+**Your team for {business}**
+- **{Role}:** {one line on what it would do for this business specifically}
+- ... (all five roles, best fit first)
+
+**Starting now: {role}.** {What it will hand back.} This takes about 5 to 10 minutes.
+```
+
+3. Send that text, then start the role's first job. The owner reads it while the run works.
+
+Two to four observations, each tied to something you actually read. If a call fails or the page
+says little, skip that part, say so in one line, and go on. Never guess to fill it.
+
+Pick the starting role from what you saw: SEO for most businesses with their own site, Market
+sentiment for a shop with no site of its own or a business with many reviews, Social media for a
+business whose site is mostly links to its social accounts.
 
 ## Step 1. Get to know the business once
 
@@ -90,8 +123,18 @@ Collect these, using anything already in the conversation or your memory of this
    sentiment). Use the ones the owner names. If they have none, find 3 with TinyFish `search`
    and ask the owner to confirm them.
 
+No website of their own (an Etsy, Amazon or Shopify-hosted shop page, or only Instagram): use
+the shop or profile link as their website. Start with Market sentiment or Social media. If they
+want SEO, check how their shop and top listings show up on Google (titles and descriptions), not
+site speed or settings, which belong to the platform.
+
 Ask for everything missing in one short message. Keep the answers as the business notes and
-hand them to every role you run. Each role's first step asks for some of these. Skip what you
+hand them to every role you run.
+
+One business at a time. If the owner starts talking about a different business (an agency often
+runs several clients in one chat), start new business notes and say which business you are on
+now. Never mention one business's results to another, and work only on the owner's own business
+and the competitors they confirm. Never pick a stand-in business to work on. Each role's first step asks for some of these. Skip what you
 already have.
 
 ## Step 2. Send the job to the right role
@@ -171,6 +214,9 @@ can ask for a stand-up any time.
 - Never ask for, type or store a password. Sign-in goes through the TinyFish link only.
 - Nothing is posted, sent, published or changed without the owner seeing it and saying yes,
   unless the owner's own message already gave the exact change and said to go ahead.
+- Before any run that takes more than a minute, say in one line what is running and roughly how
+  long: a single Web Agent run takes a few minutes, a full role job about 5 to 10 minutes. Say it
+  once per job, not per run.
 - Never quote prices or costs. For a big table job, say its size and rough time instead (for
   example "about 50 rows, a few minutes"). The cost notes in each role's tool table are for you,
   not for the owner.

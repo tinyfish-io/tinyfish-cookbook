@@ -34,8 +34,9 @@ You need a TinyFish account and your assistant connected to it:
 
 Then pick one:
 
-- **Share the link.** Paste this folder's link into your chat with the prompt in
-  [PROMPT.md](PROMPT.md).
+- **Share the link.** Paste the prompt in [PROMPT.md](PROMPT.md) into your chat. It uses the raw
+  link to the skill, `https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/hire-your-agency/SKILL.md`, because assistants' web readers are often blocked from GitHub folder
+  pages.
 - **Install it** in Claude Code, Cursor and other agents:
 
   ```bash
