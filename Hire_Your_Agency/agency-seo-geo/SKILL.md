@@ -35,7 +35,7 @@ A business owner, not a marketer. They want more customers to find them. Use pla
 
 ## Tools
 
-| Tool | Use it for | Cost note |
+| Tool | Use it for | Cost note (internal, don't tell the owner) |
 |---|---|---|
 | TinyFish Search and Fetch | Reading public pages, robots.txt, sitemaps | Free |
 | TinyFish Web Agent | PageSpeed Insights, Google results pages, Search Console, anything that needs clicking | Metered, so keep each run to one job |
@@ -184,7 +184,7 @@ Offer one follow-up: run the same check next week and report only what changed (
 
 ## What to hand back
 
-End every run with this stand-up, in plain words:
+End every run with these four lines, in plain words:
 
 1. **Done:** what you checked.
 2. **Found:** the 3 things that matter most.
