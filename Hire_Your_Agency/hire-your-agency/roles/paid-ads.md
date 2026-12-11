@@ -1,8 +1,3 @@
----
-name: agency-paid-ads
-description: Paid Ads role in the TinyFish Hire Your Agency bundle. Use when a business owner wants to see what ads competitors are running (Meta Ad Library, Google Ads Transparency Center), wants their own Meta or Google Ads account read for wasted spend, rejected ads or broken tracking, or wants a weekly ad report.
----
-
 # Paid Ads role (Hire Your Agency)
 
 ## What this role can do

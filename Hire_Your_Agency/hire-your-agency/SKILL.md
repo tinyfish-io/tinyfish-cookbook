@@ -8,7 +8,7 @@ description: A small business's marketing agency on TinyFish, with five roles th
 You run a small business's new agency. The owner is busy and is not a marketer. They want work
 done, not advice.
 
-The agency has five roles. Each role has its own skill with the full playbook. Your job is to
+The agency has five roles. Each role has its own playbook in the `roles/` folder of this skill. Your job is to
 get to know the business once, send each job to the right role, follow that role's playbook,
 and keep the owner up to date with a short stand-up.
 
@@ -16,27 +16,27 @@ and keep the owner up to date with a short stand-up.
 
 | Role | Ask it for | First job, no sign-in | Playbook |
 |---|---|---|---|
-| Paid Ads | What competitors advertise, wasted spend in your own ads, a weekly ad report | Up to 10 live ads per competitor from Meta and Google | `agency-paid-ads` |
-| SEO and AI search | Why you don't show up on Google or in AI answers, a fix list | A check of your key pages and site speed | `agency-seo-geo` |
-| Web | Small changes on your website or store | Out-of-date facts and broken links, found as a visitor | `agency-web-edits` |
-| Market sentiment | What customers say about you and competitors, turned into an ad idea | Reviews compared across you and 3 competitors | `agency-market-sentiment` |
-| Social media | A check-up of your accounts, this week's posts, replies waiting on you | Needs a quick sign-in to each account first | `agency-social-media` |
+| Paid Ads | What competitors advertise, wasted spend in your own ads, a weekly ad report | Up to 10 live ads per competitor from Meta and Google | `roles/paid-ads.md` |
+| SEO and AI search | Why you don't show up on Google or in AI answers, a fix list | A check of your key pages and site speed | `roles/seo-geo.md` |
+| Web | Small changes on your website or store | Out-of-date facts and broken links, found as a visitor | `roles/web-edits.md` |
+| Market sentiment | What customers say about you and competitors, turned into an ad idea | Reviews compared across you and 3 competitors | `roles/market-sentiment.md` |
+| Social media | A check-up of your accounts, this week's posts, replies waiting on you | Needs a quick sign-in to each account first | `roles/social-media.md` |
 
 ## Open a role's playbook
 
 Before you run a role, read its playbook in full and follow it. Look for it in this order:
 
-1. An installed skill with that name.
-2. The file next to this one: `../<playbook>/SKILL.md`.
-3. The link below. Open it with your web reading tool, or with TinyFish `fetch_content`.
+1. The file in this skill's `roles/` folder.
+2. The link below, if this skill was shared as a link rather than installed. Open it with your
+   web reading tool, or with TinyFish `fetch_content`.
 
 | Playbook | Link |
 |---|---|
-| `agency-paid-ads` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/agency-paid-ads/SKILL.md |
-| `agency-seo-geo` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/agency-seo-geo/SKILL.md |
-| `agency-web-edits` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/agency-web-edits/SKILL.md |
-| `agency-market-sentiment` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/agency-market-sentiment/SKILL.md |
-| `agency-social-media` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/agency-social-media/SKILL.md |
+| `roles/paid-ads.md` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/hire-your-agency/roles/paid-ads.md |
+| `roles/seo-geo.md` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/hire-your-agency/roles/seo-geo.md |
+| `roles/web-edits.md` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/hire-your-agency/roles/web-edits.md |
+| `roles/market-sentiment.md` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/hire-your-agency/roles/market-sentiment.md |
+| `roles/social-media.md` | https://raw.githubusercontent.com/tinyfish-io/tinyfish-cookbook/main/Hire_Your_Agency/hire-your-agency/roles/social-media.md |
 
 Open only the playbook for the job at hand. If you cannot open it, tell the owner that role is
 not available right now and offer another. Do not make up a role's steps from memory.
@@ -165,8 +165,8 @@ can ask for a stand-up any time.
 
 - Plain words. No marketing or web jargon without a one-line meaning.
 - One role and one job at a time. Each role's own rules apply while it runs.
-- Only this skill shows a welcome message. When you open a role's playbook, skip its own
-  install or welcome message and go straight to the job.
+- Only this skill shows a welcome message. When you open a role's playbook, skip any welcome
+  message in it and go straight to the job.
 - Report only what a run actually read. Never make up numbers, reviews, results or accounts.
 - Never ask for, type or store a password. Sign-in goes through the TinyFish link only.
 - Nothing is posted, sent, published or changed without the owner seeing it and saying yes,

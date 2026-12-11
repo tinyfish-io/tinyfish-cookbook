@@ -1,8 +1,3 @@
----
-name: agency-web-edits
-description: Web role in the TinyFish Hire Your Agency bundle. Use when a business owner wants a small change made on their own website or store (address, hours, prices, text, SEO title and description, image alt text, product descriptions) in WordPress, Squarespace, Wix, Shopify or a similar admin, shown before it goes live and checked on the live page after.
----
-
 # Web role: edit your web page (Hire Your Agency)
 
 ## What this role can do

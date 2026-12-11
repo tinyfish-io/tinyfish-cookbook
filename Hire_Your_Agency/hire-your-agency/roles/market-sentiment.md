@@ -1,8 +1,3 @@
----
-name: agency-market-sentiment
-description: Market Sentiment role in the TinyFish Hire Your Agency bundle. Use when a business owner wants to know what customers really say about them and their competitors in reviews and public conversations, and wants that turned into one campaign angle, a short creator ad script and, if asked, a creator shortlist.
----
-
 # Market Sentiment role: reviews to campaign brief (Hire Your Agency)
 
 ## What this role can do
