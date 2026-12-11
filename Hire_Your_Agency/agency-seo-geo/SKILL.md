@@ -138,7 +138,7 @@ This is a Google results page for "[customer question]" in [country, language]. 
 
 How to read the result for the owner:
 
-- The sources cited in their place are the to-do list. Review sites point to the Sentiment role. List articles and directories point to outreach. Their own thin page points to the Web role.
+- The sources cited in their place are the to-do list. Review sites point to the Sentiment role. For list articles and directories, suggest the owner asks to be added; no role on this team does that outreach. Their own thin page points to the Web role.
 - Say plainly that AI answers change by day, place and person. Report what you saw, with the date. Never promise a ranking or a mention.
 
 ## Step 4. The fix list
