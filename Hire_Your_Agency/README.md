@@ -27,7 +27,7 @@ needs no sign-in, and hands back work you can use straight away.
 You need a TinyFish account and your assistant connected to it:
 
 - **Claude:** add the [TinyFish connector](https://claude.ai/directory/tinyfish)
-- **ChatGPT:** add the [TinyFish plugin](https://docs.tinyfish.ai/plugins)
+- **ChatGPT:** add the [TinyFish plugin](https://chatgpt.com/plugins/plugin_asdk_app_695325bae7348191b58ae9349a963d22)
 - **Claude Code, Cursor and other terminals:** `npm install -g @tiny-fish/cli@latest`, then `tinyfish auth login`
 
 Then pick one:

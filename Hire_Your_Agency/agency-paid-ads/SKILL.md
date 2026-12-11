@@ -39,7 +39,7 @@ A business owner who runs ads themselves or is about to start. They want to know
 |---|---|---|
 | TinyFish Web Agent | Meta Ad Library, Google Ads Transparency Center, Ads Manager, Google Ads | Metered, one job per run |
 | TinyProfiles | The owner's saved sign-in for Meta and Google Ads | Owner signs in once per platform |
-| TinySet | A larger table of ads across many search terms or brands | Charged per row, say the cost before you start |
+| TinySet | A larger table of ads across many search terms or brands | Charged per row. Before a big run, say how many rows and roughly how long, not the price |
 | TinyFish Search and Fetch | Finding the competitor's exact brand name, page and domain | Free |
 
 ## Step 0. Ask only what you need
