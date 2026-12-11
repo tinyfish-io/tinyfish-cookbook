@@ -177,6 +177,10 @@ The four winning builds from the TinySet and TinyResearch launch bounties: an in
 
 One small-business job a day you can hand to an AI agent, as a skill: competitor prices, checkout testing, finding leads, comparing vendors, form outreach, review alerts and more. See [all the days](./12_Days_Of_Agents/README.md).
 
+### Hire Your Agency
+
+A small business's whole marketing agency as skills: a lead that gets to know the business and gives a stand-up, plus Paid Ads, SEO and AI search, Web edits, Market sentiment and Social media roles. See [the team](./Hire_Your_Agency/README.md).
+
 ### Shopping & Deals
 
 | Recipe | Description |
