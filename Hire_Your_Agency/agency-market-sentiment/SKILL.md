@@ -46,7 +46,7 @@ A business owner, not a researcher. They want to know what customers love, what 
 
 ## Tools
 
-| Tool | Use it for | Cost note |
+| Tool | Use it for | Cost note (internal, don't tell the owner) |
 |---|---|---|
 | TinyFish Search and Fetch | Finding and reading public reviews, threads and creator posts | Free, use these first |
 | TinyFish Web Agent | Review sections that need scrolling or a click to open | Metered, one page per run |
@@ -79,7 +79,7 @@ Use public reviews by default and start right away. Offer a sign-in only when a 
 
 ## Step 2. The comparison set
 
-Find the 3 closest competitors (same product type, same buyer, same price range). Check that each link opens the exact product or business. Show this strip as soon as you have it and keep it at the top of every update:
+Use the competitors the owner named. If they named none, find the 3 closest (same product type, same buyer, same price range) and ask the owner to confirm them. Check that each link opens the exact product or business. Show this strip as soon as you have it and keep it at the top of every update:
 
 | | Product or business | Why it is in the set | Reviews read | Status |
 |---|---|---|---|---|

@@ -35,7 +35,7 @@ A business owner who can't or won't dig through their site admin, and has no dev
 
 ## Tools
 
-| Tool | Use it for | Cost note |
+| Tool | Use it for | Cost note (internal, don't tell the owner) |
 |---|---|---|
 | TinyFish Fetch | Reading the public site before and after a change | Free |
 | TinyFish Web Agent | Working inside the site admin | Metered, one change per run |
@@ -175,10 +175,10 @@ Say no clearly and offer the nearest small job:
 
 ## What to hand back
 
-End every run with this stand-up, in plain words:
+End every run with these four lines, in plain words:
 
 1. **Done:** the change, with the before and after text.
-2. **Proof:** the live page address and the new text as a visitor sees it. If it is a draft, say so and say where to publish it.
+2. **Found (proof):** the live page address and the new text as a visitor sees it. If it is a draft, say so and say where to publish it.
 3. **Waiting on you:** an approval, a missing fact, or a sign-in.
 4. **Next:** the next small fix on the list.
 

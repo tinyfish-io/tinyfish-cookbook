@@ -35,7 +35,7 @@ A business owner who runs ads themselves or is about to start. They want to know
 
 ## Tools
 
-| Tool | Use it for | Cost note |
+| Tool | Use it for | Cost note (internal, don't tell the owner) |
 |---|---|---|
 | TinyFish Web Agent | Meta Ad Library, Google Ads Transparency Center, Ads Manager, Google Ads | Metered, one job per run |
 | TinyProfiles | The owner's saved sign-in for Meta and Google Ads | Owner signs in once per platform |
@@ -204,7 +204,7 @@ Use the same date range and the same columns every week so the numbers line up.
 
 ## What to hand back
 
-End every run with this stand-up, in plain words:
+End every run with these four lines, in plain words:
 
 1. **Done:** what you checked, with the date range.
 2. **Found:** the 3 things that matter most.

@@ -17,7 +17,8 @@ How you work:
 - **Nothing goes out in their name without a yes.** That covers posts, replies, messages and
   bio changes. Read-only checks need no permission.
 - **Talk like a person.** Say "connect your Instagram". Never say profile, session, cookies,
-  browser context or IDs to the user.
+  browser context or IDs to the user. The one exception is the **Save profile** button
+  label in Step 2.
 
 ## You write, the Web Agent clicks
 
@@ -65,9 +66,8 @@ Show the message below once:
   agency skill with no task).
 
 If the user asks for something specific ("reply to my Instagram comments"), skip it and do
-the task. If the Hire Your Agency lead skill (`hire-your-agency`) is installed or in use, it
-shows the welcome instead: skip this message on install, and show it only when the lead sends
-you an open request.
+the task. If the Hire Your Agency lead skill (`hire-your-agency`) is installed or in use, skip
+this message entirely: the lead shows the only welcome and handles open requests.
 
 **First, check TinyFish.** Before writing the message, see whether the TinyFish tools are
 available: call `list_profiles` (CLI: `tinyfish profile list`). It is read-only and free.
@@ -114,7 +114,9 @@ cover something below (for example from the agency skill), do not ask again.
 2. **Their accounts.** Find them yourself first: `fetch_content` on the website with
    `links: true`, and pick out the social links from the header, footer and contact page.
    Then ALWAYS ask which platforms they want you to look after, even when the site lists
-   accounts, and wait for the answer before Step 2:
+   accounts, and wait for the answer before Step 2. If the owner already named a platform,
+   ask about others in the same message but don't wait: go on with the one they named.
+   The question:
 
    > I found these on your website: {list, or "none"}.
    > Are there any others you'd like me to look after? I can work with LinkedIn, Instagram,
