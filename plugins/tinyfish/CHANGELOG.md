@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Agent Plugins v1.0.0 manifest (`plugin.json` at the plugin root) and `mcp.json`, so GitHub Copilot can install the plugin. Claude Code keeps reading `.claude-plugin/plugin.json` and `.mcp.json`; `scripts/validate-skills.mjs` fails when the two pairs drift apart.
+
 ## 1.2.4 (2026-08-18)
 
 ### Fixed
