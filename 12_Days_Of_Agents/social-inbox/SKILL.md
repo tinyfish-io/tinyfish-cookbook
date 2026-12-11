@@ -71,7 +71,8 @@ Use this goal for each account. Change the words in curly brackets and keep the 
 You are reading this person's own {SITE} account to find customers who need an answer. Read only.
 1. Close any pop-up. If you see a login page instead of the account, STOP and report "not signed in".
 2. Open the inbox or direct messages. Read the conversations with activity in the last {DAYS} days,
-   including message requests.
+   including message requests, and the archived, spam, filtered or "other" folders if the site has
+   them. Open each conversation and read it in full.
 3. Open the comments on the posts from the last {DAYS} days.
 4. Open notifications or mentions from the last {DAYS} days.
 5. For every message, comment or mention where someone asks about a price, whether something is
