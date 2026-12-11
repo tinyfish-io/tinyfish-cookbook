@@ -223,6 +223,7 @@ One small-business job a day you can hand to an AI agent, as a skill: competitor
 |--------|-------------|
 | [code-reference-finder](./code-reference-finder) | Find real-world usage examples for any code snippet from GitHub and Stack Overflow |
 | [fast-qa](./fast-qa) | No-code QA testing platform with parallel test execution and live browser previews |
+| [strands-tinyfish-mcp](./strands-tinyfish-mcp) | Give a Strands agent TinyFish search and fetch through the hosted MCP server |
 | [tinyskills](./tinyskills) | Generates comprehensive SKILL.md guides from docs, GitHub, and developer blogs |
 
 ### Finance & Decisioning
