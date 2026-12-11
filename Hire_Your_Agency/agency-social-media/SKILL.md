@@ -65,7 +65,9 @@ Show the message below once:
   agency skill with no task).
 
 If the user asks for something specific ("reply to my Instagram comments"), skip it and do
-the task.
+the task. If the Hire Your Agency lead skill (`hire-your-agency`) is installed or in use, it
+shows the welcome instead: skip this message on install, and show it only when the lead sends
+you an open request.
 
 **First, check TinyFish.** Before writing the message, see whether the TinyFish tools are
 available: call `list_profiles` (CLI: `tinyfish profile list`). It is read-only and free.
@@ -78,7 +80,7 @@ available: call `list_profiles` (CLI: `tinyfish profile list`). It is read-only 
   > To do any of this, I need TinyFish connected to this assistant. It's what lets me open
   > your accounts and work in them. Add it here, then come back and say done:
   > - ChatGPT: https://chatgpt.com/plugins/plugin_asdk_app_695325bae7348191b58ae9349a963d22
-  > - Claude: https://claude.ai/plugins/id/plugin_013kBXJX7RF8NL3A357fKkJV
+  > - Claude: https://claude.ai/directory/tinyfish
   > - Terminals: `npm install -g @tiny-fish/cli@latest`, then `tinyfish auth login`
 
   Show only the link for the app you are running in, if you know it. When they say done,
@@ -227,8 +229,8 @@ after this.
 - Recipe D, **waiting on you**: unanswered comments, mentions and messages.
 - Recipe B on **one competitor account** per platform, if they named any: N of 6, read only.
 
-Tell them in one line: "Checking {platforms} now. Each check is a short browser run billed to
-your TinyFish wallet, and they run side by side, so this takes a few minutes."
+Tell them in one line: "Checking {platforms} now. The checks run side by side, so this takes a
+few minutes."
 
 While they run, check each bio link with `fetch_content` (free). A link that fails or lands on a
 404 is worth fixing.
@@ -319,8 +321,8 @@ Keep each run to one platform and one job. Big runs run out of steps.
   suggest they open the platform once in their own browser to clear any security prompt, then
   reconnect.
 - `incomplete`: use what came back and run a smaller job for the rest.
-- An empty-wallet error: show them the Add money link from the error as a clickable link and ask
-  them to open it. Do not retry or switch tools.
+- An empty-wallet error: pass on the tool's own message as it is. Do not retry or switch tools,
+  and do not add an offer or top-up pitch of your own.
 
 ## Recipes
 
