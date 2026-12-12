@@ -6,10 +6,11 @@
 Paid Ads role
 |-- 1. Competitor ads, no login (first win)
 |   |-- Meta Ad Library: up to 10 active ads per competitor
-|   |   +-- advertiser, ad copy, format, start date, link
+|   |   +-- advertiser, ad copy, format, start date, link to each ad
 |   |-- Google Ads Transparency Center
-|   |   +-- advertiser name, number of ads, formats, last shown
-|   +-- Readout: their hooks, offers, formats, longest-running ads
+|   |   +-- advertiser name, number of ads, formats, last shown, link to each ad
+|   +-- Readout: one table with a link on every row, then their hooks,
+|       offers, formats, longest-running ads
 |-- 2. Your own ad accounts (signed in once with TinyProfiles, read only)
 |   |-- Meta Ads Manager and Google Ads: spend, clicks, results by campaign
 |   |-- Money with nothing to show: spend with zero results
@@ -59,20 +60,28 @@ https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=[
 
 Keep it to 10 ads per competitor. Longer lists come back incomplete.
 
-**Tested prompt (Small Business Week UGC brief, use case 13)**
+**Get the link to every ad.** Each ad card shows a Library ID. Read it for every ad you list and build that ad's link from it. You do not need to click the card:
 
 ```
-Use TinyFish to open the Meta Ad Library, search active ads from [competitor or keyword] in [country], and list 10 ads with advertiser, ad copy, format (video/image/carousel) and start date.
+https://www.facebook.com/ads/library/?id=[Library ID]
+```
+
+If a card shows no Library ID, use the results link you opened for that competitor and mark the row "results page".
+
+**Tested prompt (Small Business Week UGC brief, use case 13, with the Library ID and link added)**
+
+```
+Use TinyFish to open the Meta Ad Library, search active ads from [competitor or keyword] in [country], and list 10 ads with advertiser, ad copy, format (video/image/carousel), start date, Library ID and the link to each ad (https://www.facebook.com/ads/library/?id= followed by its Library ID).
 ```
 
 **Patterns from power users (cleaned, details replaced with brackets)**
 
 ```
-Read-only research in the public Meta Ad Library. Do not log in and do not click any ad links. For each advertiser in this list: [brand 1], [brand 2]. In the search box (country [US], all ads), type the name and choose the official advertiser Page from the suggestions. Report the number of active ads shown at the top of the results, then the first 8 ad cards: ad copy, format, start date and Library ID.
+Read-only research in the public Meta Ad Library. Do not log in and do not click any ad links. For each advertiser in this list: [brand 1], [brand 2]. In the search box (country [US], all ads), type the name and choose the official advertiser Page from the suggestions. Report the number of active ads shown at the top of the results, then the first 8 ad cards: ad copy, format, start date, Library ID and the link to the ad (https://www.facebook.com/ads/library/?id= followed by its Library ID).
 ```
 
 ```
-This is the Meta Ad Library results page for the keyword "[keyword]", sorted by impressions. If a cookie dialog appears, decline optional cookies. Do not log in. Without clicking into individual ads, read the first 8 ad cards on the page.
+This is the Meta Ad Library results page for the keyword "[keyword]", sorted by impressions. If a cookie dialog appears, decline optional cookies. Do not log in. Without clicking into individual ads, read the first 8 ad cards on the page, with the Library ID shown on each card.
 ```
 
 ### Google Ads Transparency Center
@@ -83,10 +92,18 @@ Open it filtered to the competitor's domain:
 https://adstransparency.google.com/?region=[US]&domain=[competitor.com]
 ```
 
-**Pattern from a power user (cleaned)**
+**Get the link to every ad.** The results page does not show a link on each ad, so open the ads you report, up to 5 per competitor, and copy the address of each ad's detail page. It looks like this:
 
 ```
-This is the public Google Ads Transparency Center filtered to the domain [competitor.com], region [United States]. Do not sign in. Report the advertiser name(s) shown, the number of ads shown, the formats (text, image, video), and the most recent "last shown" date you can see. Open one ad if needed to read its date and format. If no ads appear, say none found.
+https://adstransparency.google.com/advertiser/[advertiser ID]/creative/[creative ID]?region=[US]
+```
+
+Opening an ad's detail page inside the Transparency Center is not a click on the live ad. Also give the link to the advertiser's page in the Transparency Center, so the owner can see the rest.
+
+**Pattern from a power user (cleaned, with the ad links added)**
+
+```
+This is the public Google Ads Transparency Center filtered to the domain [competitor.com], region [United States]. Do not sign in. Report the advertiser name(s) shown, the number of ads shown, and the formats (text, image, video). Then open the [5] most recent ads one at a time. For each one report its format, its "last shown" date, and the address of its detail page from the address bar. Do not click through to the advertiser's website. If no ads appear, say none found.
 ```
 
 ### For a bigger sweep, use TinySet
@@ -94,12 +111,24 @@ This is the public Google Ads Transparency Center filtered to the domain [compet
 When the owner wants many search terms or many brands in one table:
 
 ```
-Use TinyFish TinySet to build a dataset of currently active [US] Meta ads from the Ad Library for each search term: [term 1], [term 2], [term 3]. One row per ad with advertiser, ad copy, format, start date and link.
+Use TinyFish TinySet to build a dataset of currently active [US] Meta ads from the Ad Library for each search term: [term 1], [term 2], [term 3]. One row per ad with advertiser, ad copy, format, start date, Library ID and the link to the ad.
 ```
 
 ### The readout
 
-Hand back one table of the ads, then 5 lines the owner can act on:
+Hand back one table of the ads, with a link the owner can click on every row:
+
+| Competitor | Where | Ad copy (first line) | Format | Running since or last shown | Link to the ad |
+|---|---|---|---|---|---|
+| [name] | Meta | "[first line]" | video | [date] | `https://www.facebook.com/ads/library/?id=[Library ID]` |
+| [name] | Google | "[first line]" | text | [date] | `[address of the ad's detail page]` |
+
+- Write each link so the owner can click it.
+- The link opens that one ad in the Meta Ad Library or the Google Ads Transparency Center, not the competitor's website.
+- Only use a link you read or built from a Library ID in this run. Never guess an ID or an address.
+- If an ad has no link of its own, link the results page you opened and write "results page" in the cell. Do not leave the cell empty.
+
+Then 5 lines the owner can act on. When a line points to one ad, link that ad:
 
 1. Who is advertising and roughly how much (number of active ads).
 2. The offers they lead with (discount, free trial, free shipping, booking).
@@ -153,7 +182,7 @@ Put the two readouts side by side:
 
 - Offers and hooks competitors run that the owner does not.
 - Formats competitors use that the owner does not (for example they run video and the owner only runs images).
-- 3 ad ideas to test. Label them as ideas. Base each one on a named competitor ad or on the owner's own best campaign.
+- 3 ad ideas to test. Label them as ideas. Base each one on a named competitor ad, with its link, or on the owner's own best campaign.
 
 ## Step 4. Changes, only when the owner asks
 
@@ -188,7 +217,8 @@ Use the same date range and the same columns every week so the numbers line up.
 ## Rules
 
 - Competitor research is public only. Never sign in to look at a competitor.
-- Never click a live ad. It costs the advertiser money.
+- Never click a live ad. It costs the advertiser money. Opening an ad's own page inside the Meta Ad Library or the Google Ads Transparency Center is fine. Clicking through to the advertiser's website is not.
+- Every competitor ad you report comes with its link.
 - Decline optional cookies on consent dialogs.
 - Read only by default in the owner's accounts.
 - Never ask for, type or store a password. Sign-in goes through the TinyFish link only.
@@ -202,7 +232,7 @@ Use the same date range and the same columns every week so the numbers line up.
 End every run with these four lines, in plain words:
 
 1. **Done:** what you checked, with the date range.
-2. **Found:** the 3 things that matter most.
+2. **Found:** the 3 things that matter most. When one is about a competitor ad, link that ad.
 3. **Waiting on you:** a sign-in, an approval, or a missing detail.
 4. **Next:** the one job you suggest running next.
 
