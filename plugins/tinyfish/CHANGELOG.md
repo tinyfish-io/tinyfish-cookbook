@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.5 (2026-12-12)
+
+### Changed
+- Skills: `/tinyfish:doctor` and `/tinyfish:feedback` run `npx -y @tiny-fish/cli@0.59.0` instead of `@latest`, so a skill never downloads and runs a CLI release nobody has reviewed against it. The plugin README names the same version. To move the pin, change the version in `skills-src/doctor.md` and `skills-src/feedback.md`, run `node scripts/generate-harness-skills.mjs`, and check that the new CLI still emits the `schema_version` the doctor skill describes.
+
 ## 1.2.4 (2026-08-18)
 
 ### Fixed

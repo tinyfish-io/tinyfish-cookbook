@@ -18,14 +18,15 @@ the command from step 1 to run themselves.
 ## 1. Run doctor
 
 ```sh
-npx -y @tiny-fish/cli@latest doctor
+npx -y @tiny-fish/cli@0.59.0 doctor
 ```
 
 JSON on stdout: `schema_version`, `cli_version`, `ok_harnesses`, `ok_cli`, `checks[]`,
 `harnesses[]`, `repairs[]`.
 
 Read `schema_version` before the fields. This skill describes `3` (CLI 0.22+). The command
-pins `@latest`, so a newer CLI can hand you a shape you do not know: above `3`, stop reading
+pins `0.59.0`, which emits `3`, but a global `tinyfish` install can be newer and hand you a
+shape you do not know: above `3`, stop reading
 fields, show the user `--pretty` output instead, and rely on step 2 for the verdict. Below
 `3` a single `ok` replaces the two verdicts and `checks[]` carry no `scope`, so read only
 `checks[]` and the exit code there.
@@ -86,12 +87,12 @@ healthy sibling will answer cheerfully while the broken one stays broken.
 
 Run only commands that appear in `repairs[]`, and show `command` before running it. They
 arrive as bare `tinyfish …`, which is not on PATH under `npx` — swap that leading word for
-`npx -y @tiny-fish/cli@latest` when there is no global install. Keep
+`npx -y @tiny-fish/cli@0.59.0` when there is no global install. Keep
 the order they arrive in: `action: auth-login` comes before `action: connect` because
 `connect` writes whichever key is stored, so a dead one has to be replaced first.
 
-- Terminal with the user present → `npx -y @tiny-fish/cli@latest doctor --fix`
-- Non-interactive → `npx -y @tiny-fish/cli@latest doctor --fix --yes`; only `unattended_safe: true` repairs run and the
+- Terminal with the user present → `npx -y @tiny-fish/cli@0.59.0 doctor --fix`
+- Non-interactive → `npx -y @tiny-fish/cli@0.59.0 doctor --fix --yes`; only `unattended_safe: true` repairs run and the
   rest return as skipped. Never report a skipped repair as a fix.
 - `unattended_safe: false` → hand it to the user, do not run it. Expect most repairs to be
   false: `auth login` always is, and `connect <harness>` is unsafe for every harness except

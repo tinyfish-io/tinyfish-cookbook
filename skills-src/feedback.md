@@ -12,7 +12,7 @@ leaves the machine without the user seeing the exact text first.
 
 Ask (briefly) for: what they were trying to do, what happened instead, and
 what they expected. For anything setup-, auth-, or connectivity-shaped, run
-`npx -y @tiny-fish/cli@latest doctor` and offer to attach its stdout JSON
+`npx -y @tiny-fish/cli@0.59.0 doctor` and offer to attach its stdout JSON
 verbatim — it is schema-versioned and already redaction-safe (undeclared
 fields stripped on parse, messages authored rather than raw). Do not add
 fields, summarise it, or paste config contents alongside it. On exit `2`
