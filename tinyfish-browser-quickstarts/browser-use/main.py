@@ -30,7 +30,9 @@ async def run(cdp_url: str) -> None:
 
 def main() -> None:
     # 1. Create a session. The response has the CDP WebSocket URL to connect to.
-    session = requests.post(API, json={"timeout_seconds": 600}, headers=HEADERS, timeout=60).json()
+    resp = requests.post(API, json={"timeout_seconds": 600}, headers=HEADERS, timeout=60)
+    resp.raise_for_status()  # a bad key or an empty wallet stops here with the HTTP status
+    session = resp.json()
     print("session:", session["session_id"])
     try:
         asyncio.run(run(session["cdp_url"]))

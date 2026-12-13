@@ -9,9 +9,14 @@ const API = "https://api.browser.tinyfish.ai";
 const headers = { "X-API-Key": process.env.TINYFISH_API_KEY, "Content-Type": "application/json" };
 
 // 1. Create a session. The response has the CDP WebSocket URL to connect to.
-const session = await (
-  await fetch(API, { method: "POST", headers, body: JSON.stringify({ timeout_seconds: 300 }) })
-).json();
+const res = await fetch(API, {
+  method: "POST",
+  headers,
+  body: JSON.stringify({ timeout_seconds: 300 }),
+  signal: AbortSignal.timeout(90_000),
+});
+if (!res.ok) throw new Error(`Creating a TinyFish session failed: HTTP ${res.status} ${await res.text()}`);
+const session = await res.json();
 console.log("session:", session.session_id);
 
 try {

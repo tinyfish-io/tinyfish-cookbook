@@ -224,6 +224,7 @@ One small-business job a day you can hand to an AI agent, as a skill: competitor
 | [code-reference-finder](./code-reference-finder) | Find real-world usage examples for any code snippet from GitHub and Stack Overflow |
 | [fast-qa](./fast-qa) | No-code QA testing platform with parallel test execution and live browser previews |
 | [tinyskills](./tinyskills) | Generates comprehensive SKILL.md guides from docs, GitHub, and developer blogs |
+| [tinyfish-browser-quickstarts](./tinyfish-browser-quickstarts) | Connect Playwright, Puppeteer, browser-use, Stagehand and the Playwright and Chrome DevTools MCP servers to a TinyFish remote browser over CDP |
 
 ### Finance & Decisioning
 

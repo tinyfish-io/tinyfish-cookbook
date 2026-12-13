@@ -1,6 +1,6 @@
 // Check that Playwright MCP or Chrome DevTools MCP can drive a TinyFish session.
 //
-//   npm install @modelcontextprotocol/sdk @playwright/mcp chrome-devtools-mcp
+//   npm install @modelcontextprotocol/sdk
 //   export TINYFISH_API_KEY=...
 //   node test_client.mjs playwright      # or: node test_client.mjs devtools
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -10,16 +10,24 @@ const API = "https://api.browser.tinyfish.ai";
 const headers = { "X-API-Key": process.env.TINYFISH_API_KEY, "Content-Type": "application/json" };
 const server = process.argv[2] ?? "playwright";
 const URL = "https://quotes.toscrape.com/";
+// The versions the README says were tested. npx downloads them on first run.
+const PLAYWRIGHT_MCP = "@playwright/mcp@0.0.86";
+const DEVTOOLS_MCP = "chrome-devtools-mcp@1.16.0";
 
-const session = await (
-  await fetch(API, { method: "POST", headers, body: JSON.stringify({ timeout_seconds: 300 }) })
-).json();
+const res = await fetch(API, {
+  method: "POST",
+  headers,
+  body: JSON.stringify({ timeout_seconds: 300 }),
+  signal: AbortSignal.timeout(90_000),
+});
+if (!res.ok) throw new Error(`Creating a TinyFish session failed: HTTP ${res.status} ${await res.text()}`);
+const session = await res.json();
 console.log("session:", session.session_id);
 
 const args =
   server === "playwright"
-    ? ["@playwright/mcp@latest", "--cdp-endpoint", session.cdp_url]
-    : ["chrome-devtools-mcp@latest", "--wsEndpoint", session.cdp_url];
+    ? ["-y", PLAYWRIGHT_MCP, "--cdp-endpoint", session.cdp_url]
+    : ["-y", DEVTOOLS_MCP, "--wsEndpoint", session.cdp_url];
 const client = new Client({ name: "tinyfish-mcp-check", version: "0.1.0" });
 
 try {

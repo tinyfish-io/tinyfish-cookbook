@@ -14,7 +14,9 @@ API = "https://api.browser.tinyfish.ai"
 HEADERS = {"X-API-Key": os.environ["TINYFISH_API_KEY"]}
 
 # 1. Create a session. The response has the CDP WebSocket URL to connect to.
-session = requests.post(API, json={"timeout_seconds": 300}, headers=HEADERS, timeout=90).json()
+resp = requests.post(API, json={"timeout_seconds": 300}, headers=HEADERS, timeout=90)
+resp.raise_for_status()  # a bad key or an empty wallet stops here with the HTTP status
+session = resp.json()
 print("session:", session["session_id"])
 
 try:

@@ -11,7 +11,7 @@ Connect the browser tools you already use to a TinyFish remote browser. Each exa
 | [`puppeteer/`](puppeteer/main.mjs) | Puppeteer | puppeteer-core 26 |
 | [`browser-use/`](browser-use/main.py) | browser-use agent | browser-use 1.0.12 |
 | [`stagehand/`](stagehand/main.mjs) | Stagehand | @browserbasehq/stagehand 3.7.4 |
-| [`mcp/`](mcp/) | Playwright MCP and Chrome DevTools MCP | @playwright/mcp 0.0.86, chrome-devtools-mcp 1.16 |
+| [`mcp/`](mcp/) | Playwright MCP and Chrome DevTools MCP | @playwright/mcp 0.0.86, chrome-devtools-mcp 1.16.0 |
 
 ## Demo
 
@@ -29,8 +29,10 @@ Albert Einstein: "There are only two ways to live your life. ..."
 const API = "https://api.browser.tinyfish.ai";
 const headers = { "X-API-Key": process.env.TINYFISH_API_KEY, "Content-Type": "application/json" };
 
-// 1. Create a session.
-const session = await (await fetch(API, { method: "POST", headers, body: JSON.stringify({ timeout_seconds: 300 }) })).json();
+// 1. Create a session. Stop on a bad key or an empty wallet instead of connecting to nothing.
+const res = await fetch(API, { method: "POST", headers, body: JSON.stringify({ timeout_seconds: 300 }) });
+if (!res.ok) throw new Error(`Creating a TinyFish session failed: HTTP ${res.status} ${await res.text()}`);
+const session = await res.json();
 
 // 2. Connect any CDP client to session.cdp_url.
 const browser = await chromium.connectOverCDP(session.cdp_url);
@@ -46,9 +48,10 @@ await fetch(`${API}/${session.session_id}`, { method: "DELETE", headers });
 
 ## How to run
 
-Get an API key at https://agent.tinyfish.ai/api-keys, then:
+Get an API key at https://agent.tinyfish.ai/api-keys, then, from the root of this repository:
 
 ```bash
+cd tinyfish-browser-quickstarts
 export TINYFISH_API_KEY=...
 
 # Playwright (Python)
@@ -74,7 +77,7 @@ None of these download a local browser: the browser runs on TinyFish.
 
 ## MCP servers
 
-Create a session, then start the MCP server with its CDP URL:
+Create a session (`session.sh` needs `curl` and `jq`), then start the MCP server with its CDP URL:
 
 ```bash
 CDP_URL=$(./mcp/session.sh)
@@ -85,11 +88,11 @@ CDP_URL=$(./mcp/session.sh)
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["@playwright/mcp@latest", "--cdp-endpoint", "<CDP_URL>"]
+      "args": ["-y", "@playwright/mcp@0.0.86", "--cdp-endpoint", "<CDP_URL>"]
     },
     "chrome-devtools": {
       "command": "npx",
-      "args": ["chrome-devtools-mcp@latest", "--wsEndpoint", "<CDP_URL>"]
+      "args": ["-y", "chrome-devtools-mcp@1.16.0", "--wsEndpoint", "<CDP_URL>"]
     }
   }
 }
