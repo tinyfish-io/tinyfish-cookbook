@@ -1,6 +1,6 @@
 ---
 name: tinyfish-api
-description: Use when writing code that calls the TinyFish API: TinySearch (web, news and research-paper search), TinyFetch (read up to 10 URLs as markdown, HTML or JSON) and TinyAgent (a web agent that works through a site from a goal and a URL). Covers choosing the API, SDK and REST calls, request and response fields, error handling and common mistakes.
+description: "Use when writing code that calls the TinyFish API: TinySearch (web, news and research-paper search), TinyFetch (read up to 10 URLs as markdown, HTML or JSON) and TinyAgent (a web agent that works through a site from a goal and a URL). Covers choosing the API, SDK and REST calls, request and response fields, error handling and common mistakes."
 ---
 
 # Build with the TinyFish API
