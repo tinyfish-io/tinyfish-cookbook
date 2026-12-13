@@ -131,7 +131,10 @@ schema = {
 3. **Start it async for anything that may take more than about 30 seconds**, and poll until `status` is final:
 
 ```python
-run_id = client.agent.queue(url=url, goal=goal, output_schema=schema).run_id
+# Start runs with retries off: the SDKs retry twice by default, and a retried
+# start request can start a second, separately billed run.
+starter = TinyFish(max_retries=0)  # TypeScript: new TinyFish({ maxRetries: 0 })
+run_id = starter.agent.queue(url=url, goal=goal, output_schema=schema).run_id
 run = client.runs.get(run_id)  # repeat every few seconds until COMPLETED, FAILED or CANCELLED
 ```
 
@@ -148,6 +151,7 @@ run = client.runs.get(run_id)  # repeat every few seconds until COMPLETED, FAILE
 - Short client timeouts. TinyFetch needs at least 150 s; a sync TinyAgent `/run` needs at least 120 s.
 - Treating `COMPLETED` as success. A login wall, a bot check or a step limit usually still ends `COMPLETED` with `error: null`.
 - Relying on the HTTP status of `/run`. Read `status` in the body.
+- Starting TinyAgent runs with the SDK's default retries. `/run`, `/run-async` and `/run-sse` take no idempotency key, and both SDKs retry network errors, 408, 429 and 5xx twice by default (the Python SDK also retries timeouts), so one failed call can start three billed runs. Build the client that starts runs with `max_retries=0` (`maxRetries: 0`); reads such as `runs.get` can keep the default.
 - `output_schema` with a top-level array or type arrays. The top level must be an object (put a list in an array field) and nullable fields use `nullable: true`. Invalid schemas get HTTP 400.
 - `use_profile: true` with no default TinyProfile set up returns 400. Set up the profile first, and add `use_vault: true` so a run can sign in again when the saved session has expired.
 - Retrying the wrong 429. A per-minute limit carries `Retry-After`; an exhausted daily free allowance (`error.details.reason` is `free_allowance_exhausted`) has none and lasts until 00:00 UTC. Any 402 (`INSUFFICIENT_CREDITS` or `FREE_ALLOWANCE_EXHAUSTED`) means the allowance is used and the wallet cannot cover the call: add funds, do not retry.
@@ -162,6 +166,7 @@ run = client.runs.get(run_id)  # repeat every few seconds until COMPLETED, FAILE
 - [ ] TinyFetch code reads `errors[]` and null `text`
 - [ ] Every TinyAgent call has an `output_schema` with `status` and `reason`, and code branches on `result.status`
 - [ ] Long TinyAgent runs use `/run-async` or `/run-sse`, with a client-side deadline and cancel
+- [ ] The client that starts TinyAgent runs has retries off (`max_retries=0` / `maxRetries: 0`)
 - [ ] Retries follow `error.category` and `retry_after`
 - [ ] One real call per API was made and its output checked
 
