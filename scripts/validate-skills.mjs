@@ -40,6 +40,25 @@ for (const f of [...walk(join(ROOT, "plugins")), ...walk(join(ROOT, "skills"))])
   if (!name) fail(`${f}: missing name`);
   if (!desc) fail(`${f}: missing description`);
   if (desc.length > 1024) fail(`${f}: description ${desc.length} chars > 1024 (Codex limit)`);
+  for (const e of plainScalarErrors(m[1])) fail(`${f}: ${e}`);
+}
+
+// The `skills` CLI parses front matter with a real YAML parser and skips a skill that
+// does not parse, while the checks above are regexes. CI has no dependencies installed,
+// so this is not a full parser: it catches the common break, an unquoted top-level
+// value that YAML reads as a nested mapping (": ") or a comment (" #").
+function plainScalarErrors(frontmatter) {
+  const errors = [];
+  for (const line of frontmatter.split("\n")) {
+    const kv = line.match(/^([A-Za-z_][\w-]*):[ \t]+(\S.*)$/);
+    if (!kv) continue;
+    const [, key, value] = kv;
+    if (/^["'|>[{&*!]/.test(value)) continue; // quoted, block scalar, flow, anchor/alias/tag
+    if (/: |:$/.test(value)) errors.push(`front matter "${key}" is unquoted and contains ": " (invalid YAML) — wrap the value in double quotes`);
+    else if (/\s#/.test(value)) errors.push(`front matter "${key}" is unquoted and contains " #", which YAML reads as a comment — wrap the value in double quotes`);
+    else if (/^[-?:][ \t]|^[,\]}%@`]/.test(value)) errors.push(`front matter "${key}" starts with a YAML indicator character — wrap the value in double quotes`);
+  }
+  return errors;
 }
 
 const marketplace = JSON.parse(readFileSync(join(ROOT, ".claude-plugin", "marketplace.json"), "utf8"));
