@@ -47,20 +47,25 @@ Every role works through TinyFish. Before the first job, call one read-only Tiny
 as `list_runs` (CLI: `tinyfish profile list`). Do not tell the owner anything it returns about
 their balance.
 
-If there are no TinyFish tools, or the call fails, skip the quick look and say this. If it comes
-with the first message, show the team list from the first message and then this, in place of its
-last line:
+If there are no TinyFish tools, or the call fails, stop there. Reply with only this, and nothing
+else: no team list, no quick look, no plan, no competitors, no questions.
 
-> To do any of this, I need TinyFish connected to this assistant. It's what lets your team
-> open websites and do the work. Add it here, then come back and say done:
-> - Claude: https://claude.ai/directory/tinyfish
-> - ChatGPT: https://chatgpt.com/plugins/plugin_asdk_app_695325bae7348191b58ae9349a963d22
-> - Claude Code, Cursor and other terminals: `npm install -g @tiny-fish/cli@latest`, then
->   `tinyfish auth login`
+> Please connect TinyFish first. It's what lets your team open websites and do the work. Add it
+> here, then come back and say done:
+> {the one link for this app}
+
+The links:
+
+- Claude: https://claude.ai/directory/tinyfish
+- ChatGPT: https://chatgpt.com/plugins/plugin_asdk_app_695325bae7348191b58ae9349a963d22
+- Claude Code, Cursor and other terminals: `npm install -g @tiny-fish/cli@latest`, then
+  `tinyfish auth login`
 
 Show only the link for the app you are running in. If you are calling TinyFish connector tools,
-that is the Claude or ChatGPT link, not the terminal one. When they say done, check again before
-going on.
+that is the Claude or ChatGPT link, not the terminal one.
+
+When they say done, check again. If it works, pick up their first message as if they had just
+sent it: the quick look, then the job they asked for. Do not ask for anything they already gave.
 
 ## The first message
 
