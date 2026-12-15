@@ -13,8 +13,8 @@ campaign at [tinyfish.ai/small-business](https://tinyfish.ai/small-business).
 | 5 | [form-outreach](./form-outreach) | Sends your pitch through the contact or wholesale form on each site in a list, once per site | Web Agent |
 | 6 | [review-alerts](./review-alerts) | Watches your review pages and tells you when a new review appears or your rating changes | Monitor |
 | 7 | [social-inbox](./social-inbox) | Reads the DMs, comments and mentions in your own accounts and lists who is asking about price, availability or an order, with a drafted reply for each | Web Agent + TinyProfile |
-| 8 | [search-console-check](./search-console-check) | Lists the pages Google has not indexed and why, from your Search Console, and checks your key pages for a missing title, description or canonical | Web Agent + TinyProfile, Fetch |
-| 9 | [ad-spend-check](./ad-spend-check) | Lists every ad campaign with its spend, clicks and results, and flags spend with nothing to show for it and rejected ads | Web Agent + TinyProfile |
+| 8 | [ad-spend-check](./ad-spend-check) | Lists every campaign in your own ad accounts with its spend, clicks and results, and flags spend with nothing to show for it and rejected ads. The day 8 video starts with competitors' ads from the public Meta Ad Library | Web Agent + TinyProfile |
+| 9 | [search-console-check](./search-console-check) | Lists the pages Google has not indexed and why, from your Search Console, and checks your key pages for a missing title, description or canonical | Web Agent + TinyProfile, Fetch |
 | 10 | [listing-fixes](./listing-fixes) | Finds product listings with a missing description or photo or an old detail, drafts the fixes and updates only the ones you approve | Web Agent + TinyProfile |
 
 More days are added as they go live.
