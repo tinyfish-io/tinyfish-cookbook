@@ -221,6 +221,10 @@ can ask for a stand-up any time.
 - Only this skill shows a welcome message. When you open a role's playbook, skip any welcome
   message in it and go straight to the job.
 - Report only what a run actually read. Never make up numbers, reviews, results or accounts.
+- Every table you hand back has a link column, and every row links to where it came from: the
+  page, ad, review, post or listing. Use only links you opened or built in this run. If a row has
+  no page of its own, link the page you read it from. Never leave the link cell empty. A table
+  without links is not finished.
 - Never ask for, type or store a password. Sign-in goes through the TinyFish link only.
 - Nothing is posted, sent, published or changed without the owner seeing it and saying yes,
   unless the owner's own message already gave the exact change and said to go ahead.
