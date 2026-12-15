@@ -9,6 +9,7 @@ Market Sentiment role
 |-- 2. Line up the competition
 |   +-- You + the 3 closest competitors, each with a checked link
 |-- 3. Read real reviews
+|   |-- All products at the same time: one run per product per source
 |   |-- Search and Fetch for public reviews and threads
 |   |-- Web Agent for review sections that need clicking
 |   +-- Each row: product, source, date, short excerpt, theme, link
@@ -44,7 +45,7 @@ A business owner, not a researcher. They want to know what customers love, what 
 | Tool | Use it for | Cost note (internal, don't tell the owner) |
 |---|---|---|
 | TinyFish Search and Fetch | Finding and reading public reviews, threads and creator posts | Free, use these first |
-| TinyFish Web Agent | Review sections that need scrolling or a click to open | Metered, one page per run |
+| TinyFish Web Agent | Review sections that need scrolling or a click to open | Metered, one page per run. Start the runs for all products together (Step 3) |
 | TinySet | The competitor set and the creator shortlist | Charged per row. Before a big run, say how many rows and roughly how long, not the price |
 | TinyProfiles | A review source the owner chose to sign in to | Optional |
 | Monitor | Watching a review page for new reviews | Optional |
@@ -74,7 +75,7 @@ Use public reviews by default and start right away. Offer a sign-in only when a 
 
 ## Step 2. The comparison set
 
-Use the competitors the owner named. If they named none, find the 3 closest (same product type, same buyer, same price range) and ask the owner to confirm them. Check that each link opens the exact product or business. Show this strip as soon as you have it and keep it at the top of every update:
+Use the competitors the owner named. If they named none, find the 3 closest (same product type, same buyer, same price range) and ask the owner to confirm them. Check that each link opens the exact product or business. Check all the links at the same time, not one after another. Show this strip as soon as you have it and keep it at the top of every update:
 
 | | Product or business | Why it is in the set | Reviews read | Status |
 |---|---|---|---|---|
@@ -91,7 +92,24 @@ Aim for about 15 to 25 written reviews per product, newest first, across the cho
 
 For each review keep one row: product, source, review date, a short excerpt or a labeled paraphrase, theme, and the link. Remove duplicates of the same review. Keep customer reviews, social comments and creator opinions marked as different kinds of evidence. A star rating on its own is never a written comment.
 
+### Read all products at the same time
+
+Reading one product after another is the slow part of this role. Once the comparison set is confirmed, start the review runs for every product together.
+
+1. **List the jobs.** One job is one product on one source. 4 products on 2 sources is 8 jobs. Never put two products in one run.
+2. **Check how many runs can go at once.** TinyFish allows a set number of runs at the same time per account. The TinyFish connector gives the number in its own instructions (it reads like "up to N concurrent"). If you cannot find it, use 4.
+3. **Start them together.**
+   - Fetch jobs: send them all at once.
+   - Web Agent jobs: start one run per job with `run_web_automation_async` (CLI: `tinyfish agent run "<goal>" --url <url> --async`). If there are fewer jobs than the number allowed, start them all. If there are more, start that many and start the next one each time a run finishes.
+4. **Check on them.** Check each run with `get_run` (CLI: `tinyfish agent run get <run_id>`) every 30 to 60 seconds. As each one finishes, update that product's "Reviews read" and "Status" in the comparison strip. Do not wait for the last run to show progress.
+5. **Keep going past a failure.** If one run fails or is blocked, mark that product and source and let the others finish. Never start the same job twice. If you are not sure a run started, look for it with `list_runs` first.
+6. If TinyFish says too many runs are going, wait for one to finish, then start the rest.
+
+Without async, run the jobs one after another. The rest of this step is the same.
+
 **Patterns from power users (cleaned, details replaced with brackets)**
+
+Each pattern below is one job: one product or business on one source. Run it once per product, all started together.
 
 Amazon:
 
@@ -105,10 +123,10 @@ Trustpilot:
 Public, read only. Do not sign in, reply or contact anyone. On the Trustpilot page for [domain], read the exact TrustScore and total number of reviews. Then, with Most recent selected, record the first [10] reviews: stars, date, title and text.
 ```
 
-Google Maps, for a local business and its competitors:
+Google Maps, for a local business and its competitors (one run per business, all started together):
 
 ```
-For each of these businesses in [city], open the matching Google Maps listing: [list]. Read only what is public: the star rating, the number of reviews, and the [5] most recent written reviews with date and stars. If there is no matching listing, say so for that business. Do not log in or click ads.
+Open the Google Maps listing for [business] in [city]. Read only what is public: the star rating, the number of reviews, and the [5] most recent written reviews with date and stars. If there is no matching listing, say so. Do not log in or click ads.
 ```
 
 Reddit:
