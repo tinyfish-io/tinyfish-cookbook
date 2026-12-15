@@ -5,6 +5,7 @@
 ```
 Paid Ads role
 |-- 1. Competitor ads, no login (first win)
+|   |-- All competitors at the same time: one run per competitor per source
 |   |-- Meta Ad Library: up to 10 active ads per competitor
 |   |   +-- advertiser, ad copy, format, start date, link to each ad
 |   |-- Google Ads Transparency Center
@@ -33,7 +34,7 @@ A business owner who runs ads themselves or is about to start. They want to know
 
 | Tool | Use it for | Cost note (internal, don't tell the owner) |
 |---|---|---|
-| TinyFish Web Agent | Meta Ad Library, Google Ads Transparency Center, Ads Manager, Google Ads | Metered, one job per run |
+| TinyFish Web Agent | Meta Ad Library, Google Ads Transparency Center, Ads Manager, Google Ads | Metered, one job per run. Start the competitor runs together (Step 1) |
 | TinyProfiles | The owner's saved sign-in for Meta and Google Ads | Owner signs in once per platform |
 | TinySet | A larger table of ads across many search terms or brands | Charged per row. Before a big run, say how many rows and roughly how long, not the price |
 | TinyFish Search and Fetch | Finding the competitor's exact brand name, page and domain | Free |
@@ -46,9 +47,34 @@ A business owner who runs ads themselves or is about to start. They want to know
 
 Do not ask for ad account access yet.
 
+**Check with the owner before you start.** In one short message, list the competitors and the
+country, say what you will read for each (their live Meta and Google ads, with a link to every
+ad), and say it takes about 5 to 10 minutes. Start when they say yes. If the owner's own message
+already named the competitors and asked you to go ahead, skip the question and start.
+
 ## Step 1. Competitor ads, no login (first win)
 
 Both sources are public. Never sign in for this step.
+
+### Run every competitor at the same time
+
+Checking one competitor after another is what makes this step slow. Start them together.
+
+1. **List the jobs.** One job is one competitor on one source. 3 competitors on Meta and Google
+   is 6 jobs. Never put two competitors in one run.
+2. **Check how many runs can go at once.** The TinyFish connector gives the number in its own
+   instructions (it reads like "up to N concurrent"). If you cannot find it, use 4.
+3. **Start them together** with `run_web_automation_async` (CLI: `tinyfish agent run "<goal>"
+   --url <url> --async`). If there are more jobs than the number allowed, start that many and
+   start the next one each time a run finishes.
+4. **Check on them** with `get_run` (CLI: `tinyfish agent run get <run_id>`) every 30 to 60
+   seconds. As each competitor finishes, tell the owner in one line ("[competitor]: 8 Meta ads
+   read"). Do not wait for the last run to show progress.
+5. **Keep going past a failure.** If one run fails or is blocked, mark that competitor and
+   source and let the others finish. Never start the same job twice. If you are not sure a run
+   started, look for it with `list_runs` first.
+
+Without async, run the jobs one after another. The rest of this step is the same.
 
 ### Meta Ad Library
 

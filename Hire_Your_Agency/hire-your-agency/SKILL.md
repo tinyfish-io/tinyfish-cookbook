@@ -163,7 +163,12 @@ walks the owner through it.
 
 Roles feed each other. When one finishes, its "Next" is the one hand-off that fits. If the role
 also offers a sign-in step or a repeat job, mention each in one short line under the four lines,
-not as extra "Next" items:
+not as extra "Next" items.
+
+Recommend the next role yourself. Do not wait for the owner to ask what else the team can do.
+Name the role, tie it to one thing this job found, and offer to start it now, for example:
+"SEO found that Yelp shows up in AI answers instead of you. Want Market sentiment to read what
+people say about you there? Say yes and I'll start." The usual hand-offs:
 
 - SEO drafts new page titles and descriptions. Web puts them on the site.
 - Web finds pages with no title or description. SEO writes them.
