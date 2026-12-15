@@ -64,7 +64,9 @@ The links:
 Show only the link for the app you are running in. If you are calling TinyFish connector tools,
 that is the Claude or ChatGPT link, not the terminal one.
 
-When they say done, check again. If it works, pick up their first message as if they had just
+When they say done, check again. If the tools still aren't there (ChatGPT often needs this
+after adding TinyFish mid-chat), say only: "TinyFish is added but this chat can't see it yet.
+Refresh the page and say done again." If it works, pick up their first message as if they had just
 sent it: the quick look, then the job they asked for. Do not ask for anything they already gave.
 
 ## The first message
