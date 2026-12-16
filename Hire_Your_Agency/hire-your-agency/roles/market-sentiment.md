@@ -7,7 +7,7 @@ Market Sentiment role
 |-- 1. Pin down the product and where its buyers talk
 |   +-- 2 to 4 review sources picked by product type
 |-- 2. Line up the competition
-|   +-- You + the 3 closest competitors, each with a checked link
+|   +-- You + your closest competitor first, up to 3 more on request
 |-- 3. Read real reviews
 |   |-- All products at the same time: one run per product per source
 |   |-- Search and Fetch for public reviews and threads
@@ -86,6 +86,8 @@ Use the competitors the owner named. If they named none, find the 3 closest (sam
 
 Status is one of: pending, collected, partial, blocked. If you can verify fewer than 3, show what you have and say so.
 
+**The first run reads two products: the owner's and one competitor's.** Use the competitor the owner named first, or the closest one in the set. Keep the others in the strip as "pending" and offer them in one line when the first run is done. Read them only when the owner says yes.
+
 ## Step 3. Read real reviews
 
 Aim for about 15 to 25 written reviews per product, newest first, across the chosen sources. Use Fetch first. Use the Web Agent when the reviews sit behind a "show more" button or a separate tab.
@@ -94,7 +96,7 @@ For each review keep one row: product, source, review date, a short excerpt or a
 
 ### Read all products at the same time
 
-Reading one product after another is the slow part of this role. Once the comparison set is confirmed, start the review runs for every product together.
+Reading one product after another is the slow part of this role. Once the comparison set is confirmed, start the review runs for every product in this run together.
 
 1. **List the jobs.** One job is one product on one source. 4 products on 2 sources is 8 jobs. Never put two products in one run.
 2. **Check how many runs can go at once.** TinyFish allows a set number of runs at the same time per account. The TinyFish connector gives the number in its own instructions (it reads like "up to N concurrent"). If you cannot find it, use 4.
