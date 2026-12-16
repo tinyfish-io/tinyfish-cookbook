@@ -5,7 +5,8 @@
 ```
 Paid Ads role
 |-- 1. Competitor ads, no login (first win)
-|   |-- All competitors at the same time: one run per competitor per source
+|   |-- First run: your top competitor only, Meta and Google at the same time
+|   |-- More competitors when you ask, all at the same time
 |   |-- Meta Ad Library: up to 10 active ads per competitor
 |   |   +-- advertiser, ad copy, format, start date, link to each ad
 |   |-- Google Ads Transparency Center
@@ -47,21 +48,26 @@ A business owner who runs ads themselves or is about to start. They want to know
 
 Do not ask for ad account access yet.
 
-**Check with the owner before you start.** In one short message, list the competitors and the
-country, say what you will read for each (their live Meta and Google ads, with a link to every
-ad), and say it takes about 5 to 10 minutes. Start when they say yes. If the owner's own message
+**Check with the owner before you start.** In one short message, name the competitor you will
+start with and the country, say what you will read (their live Meta and Google ads, with a link
+to every ad), and say it takes a few minutes. Start when they say yes. If the owner's own message
 already named the competitors and asked you to go ahead, skip the question and start.
 
 ## Step 1. Competitor ads, no login (first win)
 
 Both sources are public. Never sign in for this step.
 
-### Run every competitor at the same time
+**The first run is one competitor.** Use the one the owner named first, or the closest one you
+found. That is 2 jobs: Meta and Google. When they finish, hand back that competitor's ads and
+offer the others in one line. Run the others only when the owner says yes, all together as below.
 
-Checking one competitor after another is what makes this step slow. Start them together.
+### Run the jobs at the same time
 
-1. **List the jobs.** One job is one competitor on one source. 3 competitors on Meta and Google
-   is 6 jobs. Never put two competitors in one run.
+Checking one source or competitor after another is what makes this step slow. Start them
+together.
+
+1. **List the jobs.** One job is one competitor on one source. 1 competitor on Meta and Google
+   is 2 jobs. Never put two competitors in one run.
 2. **Check how many runs can go at once.** The TinyFish connector gives the number in its own
    instructions (it reads like "up to N concurrent"). If you cannot find it, use 4.
 3. **Start them together** with `run_web_automation_async` (CLI: `tinyfish agent run "<goal>"
