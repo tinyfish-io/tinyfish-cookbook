@@ -13,6 +13,12 @@ SEO / GEO role
 |   |-- Sitemaps: status, last read, errors
 |   |-- Performance: last 28 days vs previous 28, top queries and pages
 |   +-- URL inspection for the pages that matter
+|-- 2b. The tools you already use (signed in once, read only)
+|   |-- Spotted on your site first: Google Analytics, Yoast, Rank Math and similar
+|   |-- Semrush, Ahrefs, Moz: latest audit, keywords, backlinks
+|   |-- Google Analytics: visits from Google and your top pages
+|   |-- Google Business Profile: rating, calls, direction requests, missing info
+|   +-- Bing Webmaster Tools: pages on Bing, errors, searches
 |-- 3. GEO: are you in AI answers
 |   |-- Run the customer's real questions on Google and Perplexity
 |   |-- AI Overview: shown or not, who is cited, are you in it
@@ -34,7 +40,7 @@ A business owner, not a marketer. They want more customers to find them. Use pla
 |---|---|---|
 | TinyFish Search and Fetch | Reading public pages, robots.txt, sitemaps | Free |
 | TinyFish Web Agent | PageSpeed Insights, Google results pages, Search Console, anything that needs clicking | Metered, so keep each run to one job |
-| TinyProfiles | The owner's saved Google sign-in for Search Console | Owner signs in once |
+| TinyProfiles | The owner's saved sign-ins: Google (Search Console, Analytics, Business Profile) and any SEO tool they use | Owner signs in once per tool |
 | Monitor | Optional weekly re-check | Metered |
 
 ## Step 0. Ask only what you need
@@ -114,6 +120,37 @@ Inspect these URLs in Search Console: [list]. For each one report whether it is 
 - Submit a sitemap: submit the named sitemap only, then report the status shown.
 - Request indexing: only for pages that are eligible and not indexed, a few at a time. Stop when Google says the quota is reached.
 - Add a property: report the verification method Google offers and wait for the owner's OK before any DNS or file step.
+
+## Step 2b. The tools they already use
+
+Many owners already have SEO tools. Their numbers go back months, so read them before you guess.
+
+**Spot them first.** In the home page you fetched in Step 1, look for signs of a tool: a Google
+Analytics or Tag Manager tag (`gtag`, `G-`, `GTM-`), a Yoast, Rank Math or All in One SEO comment,
+a Bing verification tag (`msvalidate.01`). Then ask in one line, naming what you saw: "Your site
+uses Google Analytics and Yoast. Do you also use Semrush, Ahrefs, Moz, Google Business Profile or
+Bing Webmaster Tools? I can read any of them once you sign in."
+
+**Read only what is already there.** The owner signs in once through the TinyFish link, one tool
+at a time. Never start a new audit, crawl or project inside their tool. It uses up their plan's
+limits. Read the latest report it already has and give its date.
+
+| Tool | Read |
+|---|---|
+| Semrush, Ahrefs, Moz | The latest site audit's top issues, the number of keywords the site ranks for and the top 10 with positions, the number of sites linking to it |
+| Google Analytics | Last 28 days: visits by channel, visits from Google search, the top 10 pages people land on from Google |
+| Google Business Profile | Rating and number of reviews, calls, direction requests and website clicks for the last month, and any missing info (hours, category, photos) |
+| Bing Webmaster Tools | Pages Bing has, any errors, and the top searches. Bing results feed some AI answers, so this matters for Step 3 |
+| Yoast, Rank Math, All in One SEO | Nothing to read on their own. Tell the Web role, which edits page titles and descriptions through that plugin's fields |
+
+**Pattern (cleaned, details replaced with brackets)**
+
+```
+Read only. Open [tool] using my saved sign-in and go to the project for [exact domain]. If the wrong account or site shows, or there is no project for that domain, stop and report it. Report [the items from the table above for this tool], with the date of the data shown. Do not start a new audit, crawl or project, and do not change any setting.
+```
+
+Put what you read into the same fix list (Step 4), with the tool's name next to each finding. If
+a tool disagrees with this run's own checks, show both and say which is newer.
 
 ## Step 3. GEO: are you in AI answers
 
