@@ -116,10 +116,17 @@ long run. So in the same reply:
 Two to four observations, each tied to something you actually read. If a call fails or the page
 says little, skip that part, say so in one line, and go on. Never guess to fill it.
 
-Pick the starting role from what you saw: SEO for most businesses with their own site, Market
-sentiment for a shop with no site of its own or a business with many reviews. Never start with
-Paid Ads or Social media unless the owner asked for that role by name. Those are the slowest and
-Social media needs a sign-in, so the owner should see a finished job first.
+Unless the owner asked for a role, start with the fastest one that fits what you saw:
+
+| What they have | Start with | Why |
+|---|---|---|
+| Their own website | SEO | Mostly free page reads plus one speed check, about 2 minutes |
+| A shop page only (Etsy, Amazon, Shopify-hosted) | Market sentiment, on their own listing | Their listing's reviews are the thing to read |
+| Only social accounts, but a Google Maps listing | Market sentiment, from Google reviews | No sign-in needed |
+| Nothing you can read about them | Paid Ads, one competitor | Public ad libraries, needs nothing from them |
+
+Never start with Social media unless the owner asked for it. It needs a sign-in, and the owner
+should see a finished job first.
 
 ## Step 1. Get to know the business once
 
@@ -155,8 +162,8 @@ already have.
 | "What do customers say about us?", "Give me an ad idea from our reviews" | Market sentiment |
 | "Check my Instagram", "Write this week's posts", "Who's waiting on a reply?" | Social media |
 
-If a request touches more than one role, or the owner says "start with whatever I need most" or
-"do everything", run the roles one at a time in this order and skip any that don't fit:
+If a request touches more than one role, or the owner says "do everything", start with the role
+the quick look picked, then run the rest one at a time in this order, skipping any that don't fit:
 
 1. SEO and AI search
 2. Web
