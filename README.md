@@ -236,6 +236,7 @@ A small business's whole marketing agency as skills: a lead that gets to know th
 | [strands-tinyfish-mcp](./strands-tinyfish-mcp) | Give a Strands agent TinyFish search and fetch through the hosted MCP server |
 | [tinyskills](./tinyskills) | Generates comprehensive SKILL.md guides from docs, GitHub, and developer blogs |
 | [tinyfish-browser-quickstarts](./tinyfish-browser-quickstarts) | Connect Playwright, Puppeteer, browser-use, Stagehand and the Playwright and Chrome DevTools MCP servers to a TinyFish remote browser over CDP |
+| [tinyfish-search-recipes](./tinyfish-search-recipes) | Search, read and cite; a news monitor; and a research-paper lookup with TinySearch and TinyFetch, in Python and TypeScript |
 
 ### Finance & Decisioning
 
