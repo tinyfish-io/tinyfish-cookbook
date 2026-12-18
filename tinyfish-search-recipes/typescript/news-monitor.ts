@@ -21,8 +21,9 @@ function day(raw?: string | null): string {
   return /^\d{4}-\d{2}-\d{2}/.test(raw) ? raw.slice(0, 10) : raw;
 }
 
-const fresh = results.filter((r) => !seen.has(r.url));
-for (const r of fresh) console.log(`${day(r.date).padEnd(12)} ${(r.publisher ?? r.site_name ?? "").padEnd(24)} ${r.title}\n${"".padEnd(37)}${r.url}`);
+// Newest first; publisher goes last so wide characters can't break alignment.
+const fresh = results.filter((r) => !seen.has(r.url)).sort((a, b) => day(b.date).localeCompare(day(a.date)));
+for (const r of fresh) console.log(`${day(r.date).padEnd(12)} ${r.title}\n${"".padEnd(13)}${r.publisher ?? r.site_name ?? ""} · ${r.url}`);
 if (fresh.length === 0) console.log("No new stories.");
 
 writeFileSync(seenFile, JSON.stringify([...new Set([...seen, ...results.map((r) => r.url)])].sort()));

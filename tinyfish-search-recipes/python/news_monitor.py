@@ -33,9 +33,10 @@ def day(raw):
         return raw
 
 
-new = [r for r in res.results if r.url not in seen]
+# Newest first; publisher goes last so wide characters can't break alignment.
+new = sorted((r for r in res.results if r.url not in seen), key=lambda r: day(r.date), reverse=True)
 for r in new:
-    print(f"{day(r.date):<12} {r.publisher or r.site_name or '':<24} {r.title}\n{'':<37}{r.url}")
+    print(f"{day(r.date):<12} {r.title}\n{'':<13}{r.publisher or r.site_name or ''} · {r.url}")
 if not new:
     print("No new stories.")
 
