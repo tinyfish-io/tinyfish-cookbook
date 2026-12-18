@@ -1,0 +1,19 @@
+{
+  "name": "tinyfish-search-recipes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cite": "tsx search-fetch-cite.ts",
+    "news": "tsx news-monitor.ts",
+    "papers": "tsx paper-lookup.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tiny-fish/sdk": "^0.11.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
