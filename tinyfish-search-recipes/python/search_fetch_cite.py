@@ -10,6 +10,8 @@ question = " ".join(sys.argv[1:]) or "What changed in the EU AI Act timeline thi
 tf = TinyFish()  # reads TINYFISH_API_KEY
 
 hits = tf.search.query(question, purpose="Answer the question with cited sources").results[:3]
+if not hits:
+    sys.exit("No search results.")
 pages = tf.fetch.get_contents(urls=[h.url for h in hits])
 
 sources = []

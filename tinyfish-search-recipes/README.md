@@ -44,7 +44,7 @@ Get an API key at https://agent.tinyfish.ai/api-keys and export it. Never put it
 export TINYFISH_API_KEY=...
 ```
 
-Python 3.10+:
+Python 3.11+:
 
 ```bash
 cd python

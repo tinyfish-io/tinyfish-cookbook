@@ -12,7 +12,7 @@ const tf = new TinyFish();
 const { results } = await tf.search.query({ query: topic, domain_type: "news", recency_minutes: 1440 });
 
 const fresh = results.filter((r) => !seen.has(r.url));
-for (const r of fresh) console.log(`${(r.date ?? "").padEnd(12)} ${(r.publisher ?? r.site_name).padEnd(24)} ${r.title}\n${"".padEnd(37)}${r.url}`);
+for (const r of fresh) console.log(`${(r.date ?? "").padEnd(12)} ${(r.publisher ?? r.site_name ?? "").padEnd(24)} ${r.title}\n${"".padEnd(37)}${r.url}`);
 if (fresh.length === 0) console.log("No new stories.");
 
 writeFileSync(seenFile, JSON.stringify([...new Set([...seen, ...results.map((r) => r.url)])].sort()));

@@ -17,7 +17,7 @@ res = tf.search.query(topic, domain_type="news", recency_minutes=1440)
 
 new = [r for r in res.results if r.url not in seen]
 for r in new:
-    print(f"{r.date or '':<12} {r.publisher or r.site_name:<24} {r.title}\n{'':<37}{r.url}")
+    print(f"{r.date or '':<12} {r.publisher or r.site_name or '':<24} {r.title}\n{'':<37}{r.url}")
 if not new:
     print("No new stories.")
 

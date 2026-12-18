@@ -8,6 +8,10 @@ const tf = new TinyFish(); // reads TINYFISH_API_KEY
 
 const { results } = await tf.search.query({ query: question, purpose: "Answer the question with cited sources" });
 const hits = results.slice(0, 3);
+if (hits.length === 0) {
+  console.error("No search results.");
+  process.exit(1);
+}
 const pages = await tf.fetch.getContents({ urls: hits.map((h) => h.url) });
 
 const sources = pages.results.map((page, i) => {

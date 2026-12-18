@@ -1,1 +1,1 @@
-tinyfish>=0.11.1
+tinyfish>=0.11.1,<0.12
