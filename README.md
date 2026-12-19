@@ -236,6 +236,7 @@ A small business's whole marketing agency as skills: a lead that gets to know th
 | [strands-tinyfish-mcp](./strands-tinyfish-mcp) | Give a Strands agent TinyFish search and fetch through the hosted MCP server |
 | [tinyskills](./tinyskills) | Generates comprehensive SKILL.md guides from docs, GitHub, and developer blogs |
 | [tinyfish-browser-quickstarts](./tinyfish-browser-quickstarts) | Connect Playwright, Puppeteer, browser-use, Stagehand and the Playwright and Chrome DevTools MCP servers to a TinyFish remote browser over CDP |
+| [battle-training-scout](./battle-training-scout) | Scout the battle.training live tank-battle arena with TinyFish Remote Browser over CDP and Streamable HTTP MCP |
 
 ### Finance & Decisioning
 
