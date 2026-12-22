@@ -234,6 +234,7 @@ A small business's whole marketing agency as skills: a lead that gets to know th
 | [code-reference-finder](./code-reference-finder) | Find real-world usage examples for any code snippet from GitHub and Stack Overflow |
 | [fast-qa](./fast-qa) | No-code QA testing platform with parallel test execution and live browser previews |
 | [strands-tinyfish-mcp](./strands-tinyfish-mcp) | Give a Strands agent TinyFish search and fetch through the hosted MCP server |
+| [tinysearch-nextjs-starter](./tinysearch-nextjs-starter) | Starter template: a Next.js and Vercel AI SDK chat app with TinySearch and TinyFetch already wired in as tools |
 | [tinyskills](./tinyskills) | Generates comprehensive SKILL.md guides from docs, GitHub, and developer blogs |
 | [tinyfish-browser-quickstarts](./tinyfish-browser-quickstarts) | Connect Playwright, Puppeteer, browser-use, Stagehand and the Playwright and Chrome DevTools MCP servers to a TinyFish remote browser over CDP |
 
