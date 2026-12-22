@@ -15,5 +15,5 @@ res = tf.search.query(topic, domain_type="research_paper", pub_year_min=2024)
 for r in res.results:
     authors = ", ".join((r.authors or [])[:3])
     print(f"{r.year or '?'}  {r.title}")
-    print(f"      {authors} · {r.venue or 'venue n/a'} · cited by {r.cited_by_count or 0}")
+    print(f"      {authors} · {r.venue or 'venue n/a'} · cited by {'n/a' if r.cited_by_count is None else r.cited_by_count}")
     print(f"      {r.pdf_url or r.url}")

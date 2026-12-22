@@ -64,7 +64,7 @@ npm run news -- "AI agent regulation"
 npm run papers -- "retrieval augmented generation evaluation"
 ```
 
-The news monitor keeps the URLs it has shown in `.seen_news.json` in the current folder. Run it on a schedule (cron, GitHub Actions) to get only new stories.
+The news monitor keeps the URLs it has shown in `.seen_news.json` in the current folder. Run it on a schedule from the same folder (cron, for example) to get only new stories.
 
 ## Architecture
 

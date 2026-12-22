@@ -11,6 +11,6 @@ const { results } = await tf.search.query({ query: topic, domain_type: "research
 
 for (const r of results) {
   console.log(`${r.year ?? "?"}  ${r.title}`);
-  console.log(`      ${(r.authors ?? []).slice(0, 3).join(", ")} · ${r.venue ?? "venue n/a"} · cited by ${r.cited_by_count ?? 0}`);
+  console.log(`      ${(r.authors ?? []).slice(0, 3).join(", ")} · ${r.venue ?? "venue n/a"} · cited by ${r.cited_by_count ?? "n/a"}`);
   console.log(`      ${r.pdf_url ?? r.url}`);
 }

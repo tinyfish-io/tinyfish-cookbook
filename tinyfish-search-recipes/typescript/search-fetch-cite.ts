@@ -14,11 +14,19 @@ if (hits.length === 0) {
 }
 const pages = await tf.fetch.getContents({ urls: hits.map((h) => h.url) });
 
-const sources = pages.results.map((page, i) => {
-  const text = typeof page.text === "string" ? page.text.slice(0, 4000) : "";
-  return `[${i + 1}] ${page.title ?? page.url}\n${page.url}\n\n${text}`;
-});
 for (const err of pages.errors) console.error(`skipped ${err.url}: ${err.error}`);
+const sources: string[] = [];
+for (const page of pages.results) {
+  if (typeof page.text !== "string" || !page.text) {
+    console.error(`skipped ${page.url}: no text`);
+    continue;
+  }
+  sources.push(`[${sources.length + 1}] ${page.title ?? page.url}\n${page.url}\n\n${page.text.slice(0, 4000)}`);
+}
+if (sources.length === 0) {
+  console.error("No pages could be read.");
+  process.exit(1);
+}
 
 console.log(
   `Answer the question using only the sources below. Cite them as [1], [2], [3].\n\n` +

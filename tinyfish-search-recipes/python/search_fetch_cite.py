@@ -14,12 +14,16 @@ if not hits:
     sys.exit("No search results.")
 pages = tf.fetch.get_contents(urls=[h.url for h in hits])
 
-sources = []
-for i, page in enumerate(pages.results, start=1):
-    text = (page.text or "")[:4000]
-    sources.append(f"[{i}] {page.title or page.url}\n{page.url}\n\n{text}")
 for err in pages.errors:
     print(f"skipped {err.url}: {err.error}", file=sys.stderr)
+sources = []
+for page in pages.results:
+    if not page.text:
+        print(f"skipped {page.url}: no text", file=sys.stderr)
+        continue
+    sources.append(f"[{len(sources) + 1}] {page.title or page.url}\n{page.url}\n\n{page.text[:4000]}")
+if not sources:
+    sys.exit("No pages could be read.")
 
 prompt = (
     f"Answer the question using only the sources below. Cite them as [1], [2], [3].\n\n"
