@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100;
+}
+
+.answer {
+  @apply leading-7;
+}
+.answer > * + * {
+  @apply mt-4;
+}
+.answer a {
+  @apply underline decoration-orange-500 underline-offset-4 hover:text-orange-700 dark:hover:text-orange-400;
+}
+.answer ul {
+  @apply list-disc pl-6;
+}
+.answer ol {
+  @apply list-decimal pl-6;
+}
+.answer :is(h1, h2, h3) {
+  @apply font-semibold;
+}
+.answer pre {
+  @apply overflow-x-auto rounded-lg bg-neutral-100 p-4 text-sm dark:bg-neutral-900;
+}
+.answer table {
+  @apply block overflow-x-auto text-sm;
+}
+.answer :is(th, td) {
+  @apply border border-neutral-200 px-3 py-2 text-left dark:border-neutral-800;
+}
