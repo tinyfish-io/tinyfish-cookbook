@@ -23,7 +23,7 @@ SDKs: Python `tinyfish` (Python 3.11+) and TypeScript `@tiny-fish/sdk` (Node 18+
 | Read the content of URLs you already have | TinyFetch |
 | Do something on a site: click, fill and submit a form, sign in, page through results, read data that only appears after interaction | TinyAgent |
 
-Use TinyFetch instead of TinyAgent when reading is enough: it is faster (1 to 20 s against 15 to 60 s) and free within the daily allowance. A common pattern is TinySearch to find URLs, then TinyFetch to read them.
+Use TinyFetch instead of TinyAgent when reading is enough: it is faster (1 to 20 s against 15 to 60 s). A common pattern is TinySearch to find URLs, then TinyFetch to read them.
 
 ## Setup
 
@@ -154,7 +154,7 @@ run = client.runs.get(run_id)  # repeat every few seconds until COMPLETED, FAILE
 - Starting TinyAgent runs with the SDK's default retries. `/run`, `/run-async` and `/run-sse` take no idempotency key, and both SDKs retry network errors, 408, 429 and 5xx twice by default (the Python SDK also retries timeouts), so one failed call can start three billed runs. Build the client that starts runs with `max_retries=0` (`maxRetries: 0`); reads such as `runs.get` can keep the default.
 - `output_schema` with a top-level array or type arrays. The top level must be an object (put a list in an array field) and nullable fields use `nullable: true`. Invalid schemas get HTTP 400.
 - `use_profile: true` with no default TinyProfile set up returns 400. Set up the profile first, and add `use_vault: true` so a run can sign in again when the saved session has expired.
-- Retrying the wrong 429. A per-minute limit carries `Retry-After`; an exhausted daily free allowance (`error.details.reason` is `free_allowance_exhausted`) has none and lasts until 00:00 UTC. Any 402 (`INSUFFICIENT_CREDITS` or `FREE_ALLOWANCE_EXHAUSTED`) means the allowance is used and the wallet cannot cover the call: add funds, do not retry.
+- Retrying the wrong 429. A per-minute limit carries `Retry-After`; an exhausted free allowance (`error.details.reason` is `free_allowance_exhausted`) has none, so do not retry it; see https://docs.tinyfish.ai/account-billing/limits for what to do next. Any 402 (`INSUFFICIENT_CREDITS` or `FREE_ALLOWANCE_EXHAUSTED`) means the allowance is used and the wallet cannot cover the call: add funds, do not retry.
 - `description`, `additionalProperties`, `const`, `oneOf` or `examples` in `output_schema`. Only `type`, `properties`, `required`, `items`, `minItems`, `maxItems`, `minimum`, `maximum`, `enum`, `format`, `nullable`, `anyOf` and `propertyOrdering` are accepted.
 - `enum` without `type: "string"` and string values. Invalid schemas get HTTP 400.
 
