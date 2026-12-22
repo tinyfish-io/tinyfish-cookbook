@@ -116,18 +116,27 @@ function Message({ message }: { message: ChatMessage }) {
                 ))}
               </Step>
             );
-          case "tool-webFetch":
+          case "tool-webFetch": {
+            const count = part.output?.pages.length ?? part.input?.urls?.length ?? 0;
+            const failed = part.output?.errors.length ?? 0;
+            const label = `${part.output ? "Read" : "Requested"} ${count} ${count === 1 ? "page" : "pages"}`;
             return (
               <Step
                 key={part.toolCallId}
-                label={`Read ${part.input?.urls?.length ?? 0} ${part.input?.urls?.length === 1 ? "page" : "pages"}`}
+                label={`${label}${failed ? ` (${failed} failed)` : ""}`}
                 error={part.errorText}
               >
                 {part.output?.pages.map((page) => (
                   <Source key={page.url} url={page.url} title={page.title ?? page.url} />
                 ))}
+                {part.output?.errors.map((failure, index) => (
+                  <li key={`failed-${failure.url}-${index}`} className="break-all text-red-700 dark:text-red-400">
+                    Failed: {failure.url} ({failure.error})
+                  </li>
+                ))}
               </Step>
             );
+          }
           default:
             return null;
         }

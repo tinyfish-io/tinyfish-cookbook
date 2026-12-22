@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   const result = streamText({
     model: process.env.AI_MODEL || "anthropic/claude-sonnet-5.5",
     instructions: instructions(),
-    messages: await convertToModelMessages(messages),
+    messages: await convertToModelMessages(messages, { ignoreIncompleteToolCalls: true }),
     tools: webTools,
     stopWhen: isStepCount(8),
     abortSignal: request.signal,

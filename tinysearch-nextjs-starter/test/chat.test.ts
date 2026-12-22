@@ -78,3 +78,41 @@ test("a failed search reaches the model as an error, and the chat goes on", asyn
   expect(stream).toContain("tool-output-error");
   expect(stream).toContain("See the docs.");
 });
+
+test("a follow-up after stopping a tool call keeps completed results and ignores the unfinished call", async () => {
+  stubApi(200, { query: "tinysearch docs", results: [result], total_results: 1, page: 0 });
+  const messages = [
+    { id: "first", role: "user", parts: [{ type: "text", text: "Find the docs" }] },
+    {
+      id: "interrupted",
+      role: "assistant",
+      parts: [
+        {
+          type: "tool-webSearch",
+          toolCallId: "completed-search",
+          state: "output-available",
+          input: { query: "tinysearch docs" },
+          output: { results: [result] },
+        },
+        { type: "step-start" },
+        {
+          type: "tool-webFetch",
+          toolCallId: "unfinished-fetch",
+          state: "input-available",
+          input: { urls: [result.url] },
+        },
+      ],
+    },
+    { id: "follow-up", role: "user", parts: [{ type: "text", text: "Continue searching" }] },
+  ];
+
+  const stream = await (
+    await POST(new Request("http://localhost/api/chat", { method: "POST", body: JSON.stringify({ messages }) }))
+  ).text();
+
+  expect(stream).toContain("See the docs.");
+  const prompt = JSON.stringify(model.doStreamCalls[0]!.prompt);
+  expect(prompt).toContain("completed-search");
+  expect(prompt).not.toContain("unfinished-fetch");
+  expect(prompt).toContain("Continue searching");
+});
