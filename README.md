@@ -237,6 +237,7 @@ A small business's whole marketing agency as skills: a lead that gets to know th
 | [tinysearch-nextjs-starter](./tinysearch-nextjs-starter) | Starter template: a Next.js and Vercel AI SDK chat app with TinySearch and TinyFetch already wired in as tools |
 | [tinyskills](./tinyskills) | Generates comprehensive SKILL.md guides from docs, GitHub, and developer blogs |
 | [tinyfish-browser-quickstarts](./tinyfish-browser-quickstarts) | Connect Playwright, Puppeteer, browser-use, Stagehand and the Playwright and Chrome DevTools MCP servers to a TinyFish remote browser over CDP |
+| [tinyfish-search-recipes](./tinyfish-search-recipes) | Search, read and cite; a news monitor; and a research-paper lookup with TinySearch and TinyFetch, in Python and TypeScript |
 
 ### Finance & Decisioning
 
